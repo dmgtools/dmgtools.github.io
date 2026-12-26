@@ -16,7 +16,8 @@ concurrency:
 
 jobs:
   pruebas:
-    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    # La revisión periódica también las pasa, pero solo si la web está publicada
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || vars.PUBLICAR == 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -35,9 +36,7 @@ jobs:
   # No publica nada hasta que exista la variable PUBLICAR con el valor «si» en los ajustes del repositorio
   publicar:
     needs: pruebas
-    if: >-
-      !cancelled() && vars.PUBLICAR == 'si' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-      && (needs.pruebas.result == 'success' || needs.pruebas.result == 'skipped')
+    if: vars.PUBLICAR == 'si' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

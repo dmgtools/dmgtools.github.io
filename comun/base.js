@@ -3,7 +3,7 @@ const dmg = {
   quieto: matchMedia('(prefers-reduced-motion: reduce)'),
   acciones: new Map(),
   sinMovimiento: () => dmg.quieto.matches,
-  /** Lo que hace una demostración la primera vez que se abre su cajón. */
+  /** Lo que hace una demostración al abrir su cajón (opción 1) o al entrar en su tienda (opción 3). */
   alAbrir: (id, accion) => dmg.acciones.set(id, accion),
 };
 
