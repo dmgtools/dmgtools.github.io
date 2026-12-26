@@ -13,5 +13,6 @@
     "En castellano, catalán e inglés."
   ],
   "internet": "Solo para buscar versiones nuevas",
+  "sinInternet": true,
   "probar": "Sube el tamaño de la letra y mira qué le pasa a cada uno."
 }

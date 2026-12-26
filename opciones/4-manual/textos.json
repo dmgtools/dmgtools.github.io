@@ -1,0 +1,56 @@
+{
+  "nombre": "Precisos",
+  "titulo": "dmgtools: herramientas de una sola función",
+  "descripcion": "Programas gratuitos y de código abierto. Editan PDF, los convierten en EPUB, extraen texto de imágenes, buscan subtítulos en castellano y recomiendan qué ver.",
+  "titular": "Herramientas de una sola función",
+  "lema": "Programas gratuitos y de código abierto. Sin cuentas, sin publicidad y con el código a la vista.",
+  "buscar": "Buscar por función, nombre o formato",
+  "ejemplo": "epub, ocr, subtítulos…",
+  "nada": "Ningún programa cumple esas condiciones.",
+  "proyectos": "Programas",
+  "sistemas": "Compatibilidad",
+  "comun": {
+    "titulo": "Condiciones de uso",
+    "bloques": [
+      { "titulo": "Tratamiento de los archivos", "texto": "Los PDF, las imágenes y los escaneados se procesan en el equipo del usuario. No se envían a ningún servidor." },
+      { "titulo": "Licencia", "texto": "MIT en todos los casos. Permite usar, modificar y redistribuir el código, también con fines comerciales, si se conserva el aviso de autoría.", "textoSinMit": "El código es público. La licencia de cada programa figura en su repositorio." },
+      { "titulo": "Verificación de las descargas", "texto": "Las versiones de las apps incluyen un archivo SHA256SUMS.txt. El procedimiento para comprobar la descarga está en la documentación de cada una." }
+    ]
+  },
+  "aviso": {
+    "titulo": "Exención de responsabilidad.",
+    "texto": "Los programas se ofrecen «tal cual», sin garantías, y se usan bajo la responsabilidad de cada usuario. En la medida en que lo permita la ley, el autor no responde de los daños ni de las pérdidas de datos que puedan causar."
+  },
+  "fichas": {
+    "pdf-editable": {
+      "resumen": "Genera una copia del PDF con campos de texto editables. Admite documentos digitales y escaneados.",
+      "tareas": ["Editar el texto de un PDF", "Editar un PDF escaneado"],
+      "hechos": ["Un campo por línea: se edita, se mueve, se copia o se elimina.", "Mantiene el tipo de letra original siempre que es posible.", "Procesa varios archivos o una carpeta completa. No modifica los originales.", "Idiomas de reconocimiento: español y catalán."]
+    },
+    "pdf-epub": {
+      "resumen": "Convierte archivos PDF en EPUB de texto adaptable, para lectores de libros electrónicos y móviles.",
+      "tareas": ["Convertir PDF en EPUB", "Convertir PDF en el móvil"],
+      "hechos": ["Genera portada, índice, capítulos y párrafos adaptables.", "Elimina cabeceras, pies y números de página. Une las palabras partidas por guiones.", "Reconoce el texto de los escaneados. Los cómics se convierten página a página.", "Idiomas de reconocimiento: castellano, catalán e inglés."]
+    },
+    "zarzaparrilla-ocr": {
+      "resumen": "Extrae el texto de fotografías, capturas de pantalla y PDF, y lo exporta en cuatro formatos.",
+      "tareas": ["Extraer texto de imágenes", "Convertir un escaneado en .docx"],
+      "hechos": ["Formatos de salida: .md, .txt, .epub y .docx, con el nombre del original.", "Admite archivos sueltos o una carpeta completa.", "Señala las zonas que no se han leído bien. No las corrige ni las completa.", "Idiomas de reconocimiento: español e inglés."]
+    },
+    "bajar-subtitulos-esp-app": {
+      "resumen": "Busca y descarga subtítulos en castellano de España para series y películas.",
+      "tareas": ["Descargar subtítulos en castellano", "Traducir subtítulos del inglés"],
+      "hechos": ["Comprueba primero las pistas incluidas en el vídeo. Después busca en internet.", "Distingue castellano y español latino por el contenido, no por la etiqueta.", "Descarta los subtítulos de otra serie, otro episodio u otra duración.", "Guarda el subtítulo con el nombre del vídeo, para que el reproductor lo cargue."]
+    },
+    "bajar-subtitulos-esp": {
+      "resumen": "Skill para agentes de programación. Busca subtítulos en castellano con el mismo criterio que la app.",
+      "tareas": ["Descargar subtítulos desde un agente"],
+      "hechos": ["Compatible con Claude Code, Codex y OpenCode.", "Comparte el núcleo de selección con la app de escritorio.", "Se puede ejecutar varias veces: no sustituye un subtítulo por otro peor."]
+    },
+    "recomendador-series": {
+      "resumen": "Recomienda series y películas según el tiempo disponible, la energía y las plataformas contratadas.",
+      "tareas": ["Elegir una serie o una película"],
+      "hechos": ["Devuelve una lista ordenada a partir del tiempo y la energía indicados.", "Ajusta los resultados con las valoraciones anteriores.", "Funciona sin configuración. Con una clave gratuita de TMDB consulta el catálogo de España.", "El perfil se guarda en el navegador. Se puede instalar en el móvil."]
+    }
+  }
+}

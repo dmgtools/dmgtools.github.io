@@ -13,5 +13,6 @@
     "Letra grande, modo claro y oscuro."
   ],
   "internet": "No la usa",
+  "sinInternet": true,
   "probar": "Lee la foto y elige en qué formato quieres el texto."
 }

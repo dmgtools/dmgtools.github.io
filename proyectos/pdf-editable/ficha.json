@@ -12,5 +12,6 @@
     "Lee documentos en español y en catalán."
   ],
   "internet": "Solo para buscar versiones nuevas",
+  "sinInternet": true,
   "probar": "Pulsa cualquier línea del recibo y cámbiala."
 }

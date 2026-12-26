@@ -87,6 +87,7 @@ export function prepararProyecto(repo, ficha = {}, demo = '', textos = {}) {
     probar: ficha.probar ?? null,
     instalar: ficha.instalar ?? null,
     internet: ficha.internet ?? null,
+    sinInternet: ficha.sinInternet === true,
     color: colorDeEspuma(/^#[0-9a-f]{6}$/i.test(ficha.color ?? '') ? ficha.color : COLORES[suma % COLORES.length]),
     orden: ficha.orden ?? 1000,
     busqueda: [repo.nombre, repo.descripcion, ...repo.temas, repo.lenguaje].filter(Boolean).join(' '),
