@@ -4,6 +4,7 @@ import { escenas, frasesDe } from './escenas.mjs';
 
 export const nombre = 'La frase';
 export const usaBase = true;
+export const soloClaro = true;
 const COLORES = ['#ff9fc6', '#8fd0ff', '#ffb43d', '#7fe0ad', '#c8b4ff', '#ff8e70', '#ffe14d', '#8ee3e3'];
 
 export const estilosDeProyectos = (proyectos) => '\n' + proyectos.map((p, i) => `.p${i}{--color:${COLORES[i % COLORES.length]}}`).join('\n') + '\n';

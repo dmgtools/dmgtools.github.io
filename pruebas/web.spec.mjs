@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 
-// Se prueba sobre probador/, que tiene los cuatro diseños
-const DISENOS = { carro: '/1/', frase: '/2/', calle: '/3/', manual: '/4/' };
+// Se prueba sobre probador/, que tiene los cuatro diseños y, en activa/, la web tal como se publica
+const DISENOS = { carro: '/1/', frase: '/2/', calle: '/3/', manual: '/4/', publicada: '/activa/' };
 const axe = async (page) => {
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => `${n.target} ${n.any[0]?.message ?? ''}`).slice(0, 4).join(' | ')}`);
@@ -164,6 +165,26 @@ test('manual: todas las fichas son accesibles y las piezas del robot llevan a el
   await page.getByRole('button', { name: 'Montar el robot' }).click();
   await expect(page.getByRole('button', { name: 'Desmontar el robot' })).toBeVisible();
 });
+
+// ----- La web publicada
+const { diseno: disenoActivo, modo } = JSON.parse(readFileSync(new URL('../activa.json', import.meta.url), 'utf8'));
+for (const colorScheme of ['light', 'dark'])
+  test(`publicada: entra en el modo de activa.json, se cambia y lo recuerda (sistema en ${colorScheme})`, async ({ page }) => {
+    test.skip(!modo || disenoActivo === 2, 'sin modo de entrada');
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto(DISENOS.publicada);
+    const [entrada, otro] = modo === 'oscuro' ? ['dark', 'light'] : ['light', 'dark'];
+    const boton = page.locator('.cambiar-modo');
+    await expect(page.locator('html')).toHaveCSS('color-scheme', entrada);
+    await expect(boton).toHaveText(entrada === 'dark' ? 'Modo claro' : 'Modo oscuro');
+    await boton.click();
+    await expect(page.locator('html')).toHaveCSS('color-scheme', otro);
+    await expect(boton).toHaveText(otro === 'dark' ? 'Modo claro' : 'Modo oscuro');
+    await page.evaluate(() => document.querySelectorAll('.cerrado').forEach((c) => c.classList.remove('cerrado')));
+    expect(await axe(page)).toEqual([]);
+    await page.reload();
+    await expect(page.locator('html')).toHaveCSS('color-scheme', otro);
+  });
 
 // ----- El probador
 test('probador: combina diseño, textos y modo, y lo recuerda', async ({ page }) => {

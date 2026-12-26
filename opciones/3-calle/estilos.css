@@ -11,7 +11,7 @@ h1,h2,h3{font-weight:900;line-height:1.06;letter-spacing:-.015em}
 
 .barrio{position:relative;display:flex;flex-direction:column;min-height:min(100svh,1000px);background:var(--cielo);overflow:hidden}
 .cielo{position:relative;z-index:3;padding:12px max(20px,calc(50vw - 640px)) 0}
-.barra{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 26px}.barra nav{display:flex;flex-wrap:wrap;gap:0 24px}.barra a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}.barra a:hover{text-decoration:underline}
+.barra{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 26px}.barra nav{display:flex;flex-wrap:wrap;gap:0 24px}.barra a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}.barra a:hover{text-decoration:underline}.barra .cambiar-modo{font-weight:700}
 .marca{font:400 22px var(--rotulo)}
 .bienvenida{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px 60px;align-items:start;margin-top:10px}
 h1{font-size:clamp(33px,4.1vw,56px)}

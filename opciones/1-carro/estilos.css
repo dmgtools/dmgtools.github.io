@@ -32,6 +32,7 @@ main :focus-visible,footer :focus-visible{outline-color:light-dark(#1d3fbf,#ffd3
 .barra nav{display:flex;flex-wrap:wrap;gap:4px 26px}
 .barra a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
 .barra a:hover{text-decoration:underline}
+.barra .cambiar-modo{font-weight:600}
 .marca{font-size:22px;font-weight:850!important;font-stretch:125%}
 .entrada{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:20px;align-items:start}.intro{padding-top:clamp(12px,5vw,72px)}
 h1{font-size:clamp(33px,4.25vw,59px);line-height:1}

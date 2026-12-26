@@ -37,6 +37,8 @@ async function leerProyectos(datos, textos) {
   return proyectos.sort((a, b) => a.orden - b.orden || b.creado.localeCompare(a.creado));
 }
 
+const MODOS = { claro: 'light', oscuro: 'dark' };
+
 const elegir = (todas, numero, que) => {
   const opcion = todas.find((o) => o.numero === numero);
   if (!opcion) throw new Error(`activa.json pide ${que} ${numero}, y solo hay: ${todas.map((o) => o.numero).join(', ')}`);
@@ -45,7 +47,8 @@ const elegir = (todas, numero, que) => {
 
 export async function construir({ github = false, salida = join(RAIZ, 'publico'), datos, activa } = {}) {
   if (github) await leerGitHub(DATOS);
-  const { diseno, textos, paginas } = activa ?? (await leerJson(join(RAIZ, 'activa.json')));
+  const { diseno, textos, modo, paginas } = activa ?? (await leerJson(join(RAIZ, 'activa.json')));
+  if (modo !== undefined && !Object.hasOwn(MODOS, modo)) throw new Error(`activa.json pide el modo «${modo}», y solo hay: ${Object.keys(MODOS).join(', ')}`);
   const todas = await opciones();
   const opcion = elegir(todas, diseno, 'el diseño');
   const plantilla = await import(pathToFileURL(join(opcion.carpeta, 'plantilla.mjs')));
@@ -64,6 +67,11 @@ export async function construir({ github = false, salida = join(RAIZ, 'publico')
       css += await leerSiExiste(join(RAIZ, 'proyectos', p.id, 'demo.css'));
       js += await leerSiExiste(join(RAIZ, 'proyectos', p.id, 'demo.js'));
     }
+  // Con un modo de entrada fijado, la web no sigue al sistema y lleva un botón para cambiarlo
+  if (modo && !plantilla.soloClaro) {
+    css += `${await readFile(join(RAIZ, 'comun', 'modo.css'), 'utf8')}:root{color-scheme:${MODOS[modo]}}\n`;
+    js += await readFile(join(RAIZ, 'comun', 'modo.js'), 'utf8');
+  }
   await writeFile(join(salida, 'estilos.css'), css + plantilla.estilosDeProyectos(proyectos));
   // El probador elige entre claro y oscuro sin tocar el sistema
   if (paginas) js += await readFile(join(RAIZ, 'comun', 'probador-marco.js'), 'utf8');
@@ -82,6 +90,8 @@ export async function construirProbador(salida = join(RAIZ, 'probador')) {
   await rm(salida, { recursive: true, force: true });
   await mkdir(salida, { recursive: true });
   for (const o of todas) await construir({ salida: join(salida, String(o.numero)), activa: { diseno: o.numero, textos: o.numero, paginas: todas.map((t) => t.numero) } });
+  // Y la web tal como se publica, para probarla
+  await construir({ salida: join(salida, 'activa') });
   await writeFile(join(salida, 'index.html'), pagina(todas, await leerJson(join(RAIZ, 'activa.json'))));
   for (const f of ['probador.css', 'probador.js', 'icono.svg']) await cp(join(RAIZ, 'comun', f), join(salida, f));
 }

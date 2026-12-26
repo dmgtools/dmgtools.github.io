@@ -73,6 +73,15 @@ test('activa.json pide una opción que existe', async () => {
   for (const n of [diseno, textos]) assert.ok(todas.some((o) => o.numero === n), String(n));
 });
 
+test('el modo de entrada se aplica en los diseños que tienen modo oscuro, y uno desconocido se rechaza', async (t) => {
+  for (const { numero: diseno } of todas) {
+    const { css } = await web(t, { diseno, textos: diseno, modo: 'oscuro' });
+    assert.equal(css.includes(':root{color-scheme:dark}'), diseno !== 2);
+    assert.doesNotMatch((await web(t, { diseno, textos: diseno })).css, /cambiar-modo\{min/);
+  }
+  await assert.rejects(web(t, { diseno: 1, textos: 1, modo: 'gris' }), /gris/);
+});
+
 test('con más de nueve proyectos, los más recientes están en el carro', () => {
   const muchos = Array.from({ length: 12 }, (_, i) => ({ id: i, creado: `2027-01-${String(i + 1).padStart(2, '0')}` }));
   assert.deepEqual(enElCarro(muchos).map((p) => p.id), [3, 4, 5, 6, 7, 8, 9, 10, 11]);

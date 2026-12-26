@@ -1,0 +1,4 @@
+
+/* Botón para cambiar entre claro y oscuro, cuando activa.json fija el modo de entrada */
+.cambiar-modo{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.cambiar-modo:hover{text-decoration:underline}

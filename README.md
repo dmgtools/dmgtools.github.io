@@ -30,8 +30,11 @@ funciona con cualquier juego de textos, así que hay 16 combinaciones.
 La decide [`activa.json`](activa.json). Los dos números van del 1 al 4, sin comillas:
 
 ```json
-{ "diseno": 1, "textos": 1 }
+{ "diseno": 1, "textos": 4, "modo": "oscuro" }
 ```
+
+`modo` es opcional. Con `"oscuro"` o `"claro"`, la web entra siempre en ese modo y lleva un botón para cambiarlo. Sin él, sigue el
+modo del sistema. La opción 2 no lo usa, porque solo tiene modo claro.
 
 **Desde la web de GitHub:**
 
@@ -43,7 +46,8 @@ La web se publica sola si las pruebas van bien y [la publicación está activada
 
 **En local:** cambia el archivo, ejecuta `npm run construir` y `npm run ver` para comprobarlo, y sube el cambio a `main`.
 
-Al compartir la web sale la portada del diseño activo, siempre con los textos de ese diseño.
+Al compartir la web sale la `portada.png` del diseño activo. Es una imagen fija: si cambias los textos, hay que rehacerla. La de la
+opción 1 lleva los textos 4; las demás, los suyos.
 
 ### Compararlas antes de decidir
 
@@ -175,7 +179,8 @@ npm run test:web                # Los cuatro diseños: accesibilidad, buscadores
 
 ## 🔒 Seguridad y privacidad
 
-- **Sin rastreo:** ni cookies, ni analítica, ni peticiones a terceros. Las letras y los iconos se sirven desde la propia web.
+- **Sin rastreo:** ni cookies, ni analítica, ni peticiones a terceros. Las letras y los iconos se sirven desde la propia web. Lo único
+  que se guarda, y solo en el navegador, es el modo claro u oscuro si se cambia con el botón.
 - **Política de seguridad (CSP) estricta:** solo se cargan archivos de la propia web.
 - **Datos de GitHub sin confianza ciega:** el texto se escapa, y la web y las descargas solo se enlazan si son `https`.
 - **Si GitHub falla**, la generación se detiene y se queda la web que ya estaba publicada.

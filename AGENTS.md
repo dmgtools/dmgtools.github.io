@@ -8,12 +8,15 @@ en `README.md`.
 
 - `github.mjs` lee los repositorios públicos → `datos/`; `proyecto.mjs` los une con `proyectos/<repo>/ficha.json` y con los
   textos elegidos; la `plantilla.mjs` de la opción escribe el HTML; `construir.mjs` lo junta todo en `publico/`.
-- `activa.json` dice qué se publica: `diseno` y `textos`, por separado. No lo cambies si no te lo piden.
+- `activa.json` dice qué se publica: `diseno` y `textos`, por separado, y `modo` (`oscuro` o `claro`), que es opcional. No lo
+  cambies si no te lo piden. Con `modo` se añaden `comun/modo.css` y `comun/modo.js`, el botón para cambiarlo, salvo en los diseños
+  que exportan `soloClaro` (2).
 - `opciones/<número>-<nombre>/`: un diseño completo (`plantilla.mjs`, `estilos.css`, `web.js`, `textos.json`, `portada.png` y
   `fuentes/`). Los dibujos están en `escenas.mjs` (2), `tiendas.mjs` (3) y `dibujos.mjs` (4).
 - `comun/`: `html.mjs` (piezas de HTML y cabecera) y `base.js` van en todas; `base.css`, en las que exportan `usaBase` (2, 3 y
   4). El CSS y el JavaScript de las demostraciones se añaden si exportan `usaDemos` (1 y 3).
-- `npm run probador` crea todas las combinaciones en `probador/` y las sirve. Sus archivos son los `comun/probador*`.
+- `npm run probador` crea todas las combinaciones en `probador/`, y en `probador/activa/` la web tal como se publica, y las sirve.
+  Sus archivos son los `comun/probador*`.
 - `publico/` y `probador/` se generan: no se editan ni se suben a git.
 - **Un proyecto nuevo sale solo en las cuatro.** Sus datos y textos van en su ficha y en `fichas`, nunca en la plantilla. Un
   dibujo propio es opcional y va en el archivo de dibujos; sin él, cada opción tiene uno general, que no se puede quitar.
