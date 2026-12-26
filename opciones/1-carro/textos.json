@@ -1,0 +1,24 @@
+{
+  "nombre": "Directos",
+  "titulo": "dmgtools: una herramienta para cada cosa",
+  "descripcion": "Programas gratuitos y de código abierto que resuelven tareas concretas: editar un PDF, pasarlo a libro electrónico, sacar el texto de una foto, encontrar subtítulos o elegir qué ver.",
+  "titular": "Una herramienta para cada cosa",
+  "lema": "Programas gratuitos y de código abierto que resuelven una tarea concreta.",
+  "buscar": "¿Qué necesitas hacer?",
+  "ejemplo": "Escribe: foto, subtítulos, PDF…",
+  "nada": "Ningún proyecto hace eso todavía.",
+  "proyectos": "Pruébalos aquí",
+  "sistemas": "Dónde funciona cada uno",
+  "comun": {
+    "titulo": "Lo que tienen en común",
+    "bloques": [
+      { "titulo": "Tus documentos no se suben", "texto": "Los PDF, las fotos y los escaneados se leen en tu propio equipo. No hay cuentas que crear para usarlos, ni anuncios." },
+      { "titulo": "El código está a la vista", "texto": "Todos tienen licencia MIT: puedes leerlos, copiarlos y cambiarlos. Si algo falla o tienes una idea, abre un aviso en su repositorio.", "textoSinMit": "Puedes leerlos, copiarlos y cambiarlos. Si algo falla o tienes una idea, abre un aviso en su repositorio." },
+      { "titulo": "La descarga se puede comprobar", "texto": "Cada versión de las apps publica su suma SHA-256, para saber que el archivo es el original. Su documentación explica cómo." }
+    ]
+  },
+  "aviso": {
+    "titulo": "Úsalos bajo tu propia responsabilidad.",
+    "texto": "Se ofrecen «tal cual», sin garantías de ningún tipo. En la medida en que lo permita la ley, el autor no responde de los daños ni de las pérdidas de datos que puedan causar."
+  }
+}

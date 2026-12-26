@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { construir } from '../construir.mjs';
 import { elegirIcono, leerGitHub } from '../github.mjs';
-import { enElCarro } from '../plantilla.mjs';
+import { enElCarro } from '../opciones/1-carro/plantilla.mjs';
 import { clasificarDescargas, colorDeEspuma, contraste, enlaceSeguro, nombreLegible } from '../proyecto.mjs';
 import { nuevo } from './ejemplos.mjs';
 

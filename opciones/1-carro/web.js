@@ -1,18 +1,6 @@
-// Web de dmgtools. Sin este archivo la página se lee entera; con él, los cajones se abren y se puede buscar.
-const dmg = {
-  quieto: matchMedia('(prefers-reduced-motion: reduce)'),
-  acciones: new Map(),
-  sinMovimiento: () => dmg.quieto.matches,
-  /** Lo que hace una demostración la primera vez que se abre su cajón. */
-  alAbrir: (id, accion) => dmg.acciones.set(id, accion),
-};
 
+// Opción 1: los cajones se abren al llegar a ellos, y el buscador saca los del carro.
 {
-  const raiz = document.documentElement;
-  const ponerMovimiento = () => raiz.classList.toggle('con-movimiento', !dmg.sinMovimiento());
-  ponerMovimiento();
-  dmg.quieto.addEventListener('change', ponerMovimiento);
-
   // ----- Los cajones salen al llegar a ellos
   const cajones = [...document.querySelectorAll('.herramienta')];
   const arrancar = (cajon, espera) => setTimeout(() => dmg.acciones.get(cajon.id)?.(), espera);
@@ -38,21 +26,17 @@ const dmg = {
   irA();
 
   // ----- Buscar por lo que se quiere hacer
-  const limpio = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const VACIAS = new Set(['a', 'al', 'con', 'de', 'del', 'el', 'en', 'la', 'las', 'lo', 'los', 'mi', 'mis', 'para', 'por', 'que', 'quiero', 'necesito', 'un', 'una', 'unos', 'unas', 'y', 'o', 'se', 'como', 'hacer']);
   const buscar = document.getElementById('buscar');
-  const tareas = [...document.querySelectorAll('.tareas li')].map((li) => ({ li, palabras: limpio(li.dataset.busca).split(/[^a-z0-9ñ]+/) }));
+  const tareas = [...document.querySelectorAll('.tareas li')].map((li) => ({ li, palabras: dmg.palabrasDe(li.dataset.busca) }));
   const delCarro = [...document.querySelectorAll('.cajon')];
   const carro = document.querySelector('.carro');
   const robot = document.querySelector('.robot');
   const cuantos = document.getElementById('cuantos');
-  // «fotos» también encuentra «foto»
-  const coincide = (palabras, p) => palabras.some((x) => x.startsWith(p) || (p.length > 4 && x.length > 3 && p.replace(/(es|s)$/, '') === x.replace(/(es|s)$/, '')));
   const filtrar = () => {
-    const pedidas = limpio(buscar.value).split(/[^a-z0-9ñ]+/).filter((p) => p && !VACIAS.has(p));
+    const pedidas = dmg.palabrasDe(buscar.value);
     const hallados = new Set();
     for (const { li, palabras } of tareas) {
-      const si = pedidas.length ? pedidas.every((p) => coincide(palabras, p)) : li.dataset.inicio === 'si';
+      const si = pedidas.length ? dmg.encaja(pedidas, palabras) : li.dataset.inicio === 'si';
       li.hidden = !si;
       if (si && pedidas.length) hallados.add(li.dataset.id);
     }
@@ -92,22 +76,4 @@ const dmg = {
       if (!ev.target.closest('.escena')) { carro.style.setProperty('--ry', `${-26 + x * 5}deg`); carro.style.setProperty('--rx', `${-17 - y * 2}deg`); }
     });
   });
-
-  // ----- Las descargas de este sistema, destacadas
-  const agente = navigator.userAgent;
-  const sistema = /Android/.test(agente) ? 'Android' : /Windows/.test(agente) ? 'Windows' : /Mac OS X/.test(agente) && !/iPhone|iPad/.test(agente) ? 'macOS' : /Linux|X11/.test(agente) ? 'Linux' : '';
-  document.querySelectorAll(`.sistema[data-sistema="${sistema}"]`).forEach((s) => s.classList.add('mio'));
-
-  for (const b of document.querySelectorAll('.copiar'))
-    b.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(b.dataset.copia);
-        b.textContent = 'Copiado';
-      } catch {
-        // Sin permiso para el portapapeles: se deja la orden seleccionada para copiarla a mano
-        getSelection().selectAllChildren(b.previousElementSibling);
-        b.textContent = 'Pulsa Ctrl+C';
-      }
-      setTimeout(() => { b.textContent = 'Copiar'; }, 2500);
-    });
 }

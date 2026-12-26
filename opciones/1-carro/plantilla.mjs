@@ -1,11 +1,7 @@
-// El HTML de la web. Todo texto que viene de fuera pasa por e(), que lo escapa.
-import { ORGANIZACION } from './github.mjs';
+// Opción 1: el carro de herramientas. Cada proyecto es un cajón con una demostración.
+import { COLUMNAS, GITHUB, acciones, bloques, documento, e, enlaceCodigo, hechos, icono, nuevaPestana, version } from '../../comun/html.mjs';
 
-export const e = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const DIRECCION = `https://${ORGANIZACION}.github.io/`;
-const fecha = (iso) => new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'Europe/Madrid' }).format(new Date(iso));
-const lista = (xs) => new Intl.ListFormat('es', { type: 'conjunction' }).format(xs);
-const nuevaPestana = 'target="_blank" rel="noopener noreferrer"';
+export const usaDemos = true;
 const MAXIMO_EN_EL_CARRO = 9;
 
 /** En el carro caben nueve cajones: si hay más proyectos, van los nueve publicados más tarde, en su orden de siempre. */
@@ -13,11 +9,6 @@ export function enElCarro(proyectos) {
   const recientes = new Set([...proyectos].sort((a, b) => b.creado.localeCompare(a.creado)).slice(0, MAXIMO_EN_EL_CARRO));
   return proyectos.filter((p) => recientes.has(p));
 }
-
-const icono = (p, lado, clase = '') =>
-  p.icono
-    ? `<img class="${clase}" src="iconos/${encodeURIComponent(p.id)}.svg" alt="" width="${lado}" height="${lado}">`
-    : `<span class="letra ${clase}" aria-hidden="true">${e(p.nombre.charAt(0))}</span>`;
 
 export const estilosDeProyectos = (proyectos) =>
   '\n/* Color de la espuma de cada cajón */\n' + proyectos.map((p, i) => `.p${i}{--color:${p.color}}`).join('\n') +
@@ -87,15 +78,6 @@ const tareas = (proyectos) => {
   );
 };
 
-const descargas = (p) =>
-  p.descargas
-    .map(
-      (d) => `<div class="sistema" data-sistema="${e(d.sistema)}"><h4>${e(d.sistema)}</h4><ul>${d.archivos
-        .map((a) => `<li><a class="boton" href="${e(a.enlace)}"><span class="oculto">Descargar ${e(p.nombre)} para ${e(d.sistema)}: </span><strong>${e(a.nombre)}</strong> <small>${e(a.detalle)}, ${a.megas}&nbsp;MB</small></a></li>`)
-        .join('')}</ul></div>`,
-    )
-    .join('');
-
 const demoGeneral = (p) => `<div class="hueco-icono">${icono(p, 220)}</div>`;
 
 const cajon = (p, i) => `
@@ -105,19 +87,16 @@ const cajon = (p, i) => `
     <div class="ficha">
       <h3 id="t-${e(p.id)}">${icono(p, 56)}<span>${e(p.nombre)}</span></h3>
       <p class="resumen">${e(p.resumen)}</p>
-      ${p.hechos.length ? `<ul class="hechos">${p.hechos.map((h) => `<li>${e(h)}</li>`).join('')}</ul>` : ''}
-      ${p.instalar ? `<div class="orden"><code>${e(p.instalar)}</code><button type="button" class="copiar" data-copia="${e(p.instalar)}">Copiar</button></div>` : ''}
-      ${p.web ? `<p class="acciones"><a class="boton abrir" href="${e(p.web)}" ${nuevaPestana}><strong>Abrir ${e(p.nombre)}</strong> <small>En otra pestaña, sin instalar nada</small></a></p>` : ''}
-      ${p.descargas.length ? `<div class="descargas">${descargas(p)}</div>` : ''}
+      ${hechos(p)}${acciones(p)}
     </div>
   </div>
   <div class="labio"><span class="tirador" aria-hidden="true"></span>
-    <p>${p.version ? `Versión ${e(p.version.numero)}, del ${fecha(p.version.fecha)}` : `Publicado el ${fecha(p.creado)}`}</p>
-    <a href="${e(p.codigo)}" ${nuevaPestana}>Código y documentación<span class="oculto"> de ${e(p.nombre)}</span></a></div>
+    <p>${version(p)}</p>
+    ${enlaceCodigo(p)}</div>
 </article>`;
 
 const tabla = (proyectos) => {
-  const columnas = ['Windows', 'macOS', 'Linux', 'Android', 'Navegador'].filter((s) => proyectos.some((p) => p.para.includes(s)));
+  const columnas = COLUMNAS.filter((s) => proyectos.some((p) => p.para.includes(s)));
   return `<table><caption class="oculto">Dónde funciona cada proyecto</caption>
   <thead><tr><th scope="col">Proyecto</th>${columnas.map((c) => `<th scope="col" class="c">${c}</th>`).join('')}<th scope="col">¿Usa internet?</th></tr></thead>
   <tbody>${proyectos
@@ -129,44 +108,25 @@ const tabla = (proyectos) => {
     .join('')}</tbody></table>`;
 };
 
-export function pagina(proyectos) {
-  const todosMit = proyectos.every((p) => p.licencia === 'MIT');
-  const descripcion = 'Programas gratuitos y de código abierto que resuelven tareas concretas: editar un PDF, pasarlo a libro electrónico, sacar el texto de una foto, encontrar subtítulos o elegir qué ver.';
-  return `<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dmgtools: una herramienta para cada cosa</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="${descripcion}">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#bf1529">
-<link rel="canonical" href="${DIRECCION}">
-<meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
-<meta property="og:title" content="dmgtools: una herramienta para cada cosa"><meta property="og:description" content="${descripcion}">
-<meta property="og:url" content="${DIRECCION}"><meta property="og:image" content="${DIRECCION}portada.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icono.svg" type="image/svg+xml">
-<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css">
-<script src="web.js" defer></script>
-</head>
-<body>
-<a class="saltar" href="#herramientas">Saltar a los proyectos</a>
+export const pagina = (proyectos, t) =>
+  documento({
+    textos: t,
+    color: '#bf1529',
+    fuentes: ['archivo'],
+    cuerpo: `<a class="saltar" href="#herramientas">Saltar a los proyectos</a>
 ${dibujos}
 <header class="portada">
   <div class="barra"><a class="marca" href="./">dmgtools</a>
-    <nav aria-label="Secciones"><a href="#herramientas">Proyectos</a><a href="#sistemas">Dónde funcionan</a><a href="https://github.com/${ORGANIZACION}" ${nuevaPestana}>GitHub</a></nav></div>
+    <nav aria-label="Secciones"><a href="#herramientas">Proyectos</a><a href="#sistemas">Dónde funcionan</a><a href="${GITHUB}" ${nuevaPestana}>GitHub</a></nav></div>
   <div class="entrada">
     <div class="intro">
-      <h1>Una herramienta para cada cosa</h1>
-      <p class="lema">Programas gratuitos y de código abierto que resuelven una tarea concreta. Elige un cajón y prueba cada uno en esta misma página.</p>
+      <h1>${e(t.titular)}</h1>
+      <p class="lema">${e(t.lema)} Elige un cajón y prueba cada uno en esta misma página.</p>
       <div class="buscador">
-        <label for="buscar">¿Qué necesitas hacer?</label>
-        <input id="buscar" type="search" placeholder="Escribe: foto, subtítulos, PDF…" autocomplete="off" spellcheck="false">
+        <label for="buscar">${e(t.buscar)}</label>
+        <input id="buscar" type="search" placeholder="${e(t.ejemplo)}" autocomplete="off" spellcheck="false">
         <ul class="tareas">${tareas(proyectos).join('')}</ul>
-        <p class="nada" hidden>Ningún proyecto hace eso todavía. <a href="https://github.com/${ORGANIZACION}" ${nuevaPestana}>Mira lo que hay en GitHub</a>.</p>
+        <p class="nada" hidden>${e(t.nada)} <a href="${GITHUB}" ${nuevaPestana}>Mira lo que hay en GitHub</a>.</p>
         <p class="oculto" id="cuantos" role="status"></p>
       </div>
     </div>
@@ -175,29 +135,22 @@ ${dibujos}
 </header>
 <main>
   <section class="herramientas" id="herramientas" aria-labelledby="h-herramientas">
-    <h2 id="h-herramientas">Pruébalos aquí</h2>
+    <h2 id="h-herramientas">${e(t.proyectos)}</h2>
     <p class="bajo">Cada cajón trae una muestra que funciona en esta página. Son ejemplos inventados: no se sube ni se guarda nada.</p>
     ${proyectos.map(cajon).join('')}
     <div class="libre"><span class="tirador" aria-hidden="true"></span><p><strong>Este cajón está libre.</strong> El próximo proyecto que se publique aparecerá aquí.</p></div>
   </section>
   <section class="sistemas" id="sistemas" aria-labelledby="h-sistemas">
-    <h2 id="h-sistemas">Dónde funciona cada uno</h2>
+    <h2 id="h-sistemas">${e(t.sistemas)}</h2>
     ${tabla(proyectos)}
   </section>
   <section class="comun" aria-labelledby="h-comun">
-    <h2 id="h-comun">Lo que tienen en común</h2>
-    <div class="tres">
-      <div><h3>Tus documentos no se suben</h3><p>Los PDF, las fotos y los escaneados se leen en tu propio equipo. No hay cuentas que crear para usarlos, ni anuncios.</p></div>
-      <div><h3>El código está a la vista</h3><p>${todosMit ? 'Todos tienen licencia MIT: puedes' : 'Puedes'} leerlos, copiarlos y cambiarlos. Si algo falla o tienes una idea, abre un aviso en su repositorio.</p></div>
-      <div><h3>La descarga se puede comprobar</h3><p>Cada versión de las apps publica su suma SHA-256, para saber que el archivo es el original. Su documentación explica cómo.</p></div>
-    </div>
+    <h2 id="h-comun">${e(t.comun.titulo)}</h2>
+    <div class="tres">${bloques(t, proyectos)}</div>
   </section>
 </main>
 <footer>
-  <p><strong>Úsalos bajo tu propia responsabilidad.</strong> Se ofrecen «tal cual», sin garantías de ningún tipo. En la medida en que lo permita la ley, el autor no responde de los daños ni de las pérdidas de datos que puedan causar.</p>
-  <p><a href="https://github.com/${ORGANIZACION}" ${nuevaPestana}>github.com/${ORGANIZACION}</a></p>
-</footer>
-</body>
-</html>
-`;
-}
+  <p><strong>${e(t.aviso.titulo)}</strong> ${e(t.aviso.texto)}</p>
+  <p><a href="${GITHUB}" ${nuevaPestana}>${GITHUB.slice(8)}</a></p>
+</footer>`,
+  });

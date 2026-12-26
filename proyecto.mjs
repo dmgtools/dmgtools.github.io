@@ -67,7 +67,10 @@ export const nombreLegible = (repo) => {
   return t.charAt(0).toUpperCase() + t.slice(1);
 };
 
-export function prepararProyecto(repo, ficha = {}, demo = '') {
+/** Los textos propios de una opción mandan sobre los de la ficha. */
+export function prepararProyecto(repo, ficha = {}, demo = '', textos = {}) {
+  const automatico = Object.keys(ficha).length === 0;
+  ficha = { ...ficha, ...textos };
   const descargas = clasificarDescargas(repo.version?.archivos);
   const web = enlaceSeguro(repo.web);
   const enNavegador = Boolean(web && /\.github\.io\//.test(web)) || ficha.navegador === true;
@@ -75,7 +78,7 @@ export function prepararProyecto(repo, ficha = {}, demo = '') {
   const suma = [...repo.nombre].reduce((n, c) => n + c.charCodeAt(0), 0);
   return {
     id: repo.nombre,
-    automatico: Object.keys(ficha).length === 0,
+    automatico,
     nombre: ficha.nombre ?? nombreLegible(repo.nombre),
     corto: ficha.corto ?? ficha.nombre ?? nombreLegible(repo.nombre),
     resumen: ficha.resumen ?? repo.descripcion,

@@ -1,58 +1,97 @@
-// Genera la web en publico/: lee los repositorios públicos de dmgtools en GitHub y les añade lo que haya en proyectos/.
-// Uso: node construir.mjs            → con los datos guardados en datos/github.json (sin conexión)
-//      node construir.mjs --github   → los pide antes a GitHub y actualiza datos/github.json
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+// Genera la web: lee los repositorios públicos de dmgtools, les añade su ficha y los pinta con la opción elegida.
+// Uso: node construir.mjs            → la opción de activa.json en publico/, con los datos guardados (sin conexión)
+//      node construir.mjs --github   → igual, pero antes pide los datos a GitHub
+//      node construir.mjs --probador → todas las opciones con todos los textos en probador/, para compararlas
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { leerGitHub } from './github.mjs';
 import { prepararProyecto } from './proyecto.mjs';
-import { pagina, estilosDeProyectos } from './plantilla.mjs';
 
 const RAIZ = fileURLToPath(new URL('.', import.meta.url));
 const DATOS = join(RAIZ, 'datos');
-const SALIDA = join(RAIZ, 'publico');
+const OPCIONES = join(RAIZ, 'opciones');
 
 const leerSiExiste = async (ruta) => (existsSync(ruta) ? readFile(ruta, 'utf8') : '');
+const leerJson = async (ruta) => JSON.parse(await readFile(ruta, 'utf8'));
 
-export async function construir({ github = false, salida = SALIDA, datos } = {}) {
-  if (github) await leerGitHub(DATOS);
-  const repos = datos ?? JSON.parse(await readFile(join(DATOS, 'github.json'), 'utf8'));
+/** [{ numero: 1, nombre: 'carro', carpeta, textos }, …] */
+export async function opciones() {
+  const carpetas = (await readdir(OPCIONES)).filter((c) => /^\d+-/.test(c)).sort((a, b) => parseInt(a) - parseInt(b));
+  return Promise.all(
+    carpetas.map(async (c) => ({ numero: parseInt(c), nombre: c.replace(/^\d+-/, ''), carpeta: join(OPCIONES, c), textos: await leerJson(join(OPCIONES, c, 'textos.json')) })),
+  );
+}
 
+async function leerProyectos(datos, textos) {
+  const repos = datos ?? (await leerJson(join(DATOS, 'github.json')));
   const proyectos = [];
   for (const repo of repos) {
     const carpeta = join(RAIZ, 'proyectos', repo.nombre);
     const ficha = JSON.parse((await leerSiExiste(join(carpeta, 'ficha.json'))) || '{}');
     if (ficha.oculto) continue;
-    proyectos.push(prepararProyecto(repo, ficha, await leerSiExiste(join(carpeta, 'demo.html'))));
+    proyectos.push(prepararProyecto(repo, ficha, await leerSiExiste(join(carpeta, 'demo.html')), textos.fichas?.[repo.nombre]));
   }
   // Primero los que tienen orden propio; después, los nuevos, del más reciente al más antiguo
-  proyectos.sort((a, b) => a.orden - b.orden || b.creado.localeCompare(a.creado));
+  return proyectos.sort((a, b) => a.orden - b.orden || b.creado.localeCompare(a.creado));
+}
+
+const elegir = (todas, numero, que) => {
+  const opcion = todas.find((o) => o.numero === numero);
+  if (!opcion) throw new Error(`activa.json pide ${que} ${numero}, y solo hay: ${todas.map((o) => o.numero).join(', ')}`);
+  return opcion;
+};
+
+export async function construir({ github = false, salida = join(RAIZ, 'publico'), datos, activa } = {}) {
+  if (github) await leerGitHub(DATOS);
+  const { diseno, textos, paginas } = activa ?? (await leerJson(join(RAIZ, 'activa.json')));
+  const todas = await opciones();
+  const opcion = elegir(todas, diseno, 'el diseño');
+  const plantilla = await import(pathToFileURL(join(opcion.carpeta, 'plantilla.mjs')));
+  const proyectos = await leerProyectos(datos, elegir(todas, textos, 'los textos').textos);
 
   await rm(salida, { recursive: true, force: true });
   await mkdir(salida, { recursive: true });
-  await cp(join(RAIZ, 'web'), salida, { recursive: true });
-  await cp(join(DATOS, 'iconos'), join(salida, 'iconos'), { recursive: true });
+  for (const [de, a] of [[join(opcion.carpeta, 'fuentes'), 'fuentes'], [join(opcion.carpeta, 'portada.png'), 'portada.png'], [join(RAIZ, 'comun', 'icono.svg'), 'icono.svg'], [join(DATOS, 'iconos'), 'iconos']])
+    await cp(de, join(salida, a), { recursive: true });
 
-  // El CSS y el JavaScript de cada demostración se añaden a los generales
-  let css = await readFile(join(RAIZ, 'web', 'estilos.css'), 'utf8');
-  let js = await readFile(join(RAIZ, 'web', 'web.js'), 'utf8');
-  for (const p of proyectos) {
-    const carpeta = join(RAIZ, 'proyectos', p.id);
-    css += await leerSiExiste(join(carpeta, 'demo.css'));
-    js += await leerSiExiste(join(carpeta, 'demo.js'));
-  }
-  await writeFile(join(salida, 'estilos.css'), css + estilosDeProyectos(proyectos));
+  let css = await readFile(join(opcion.carpeta, 'estilos.css'), 'utf8');
+  let js = (await readFile(join(RAIZ, 'comun', 'base.js'), 'utf8')) + (await readFile(join(opcion.carpeta, 'web.js'), 'utf8'));
+  // El CSS y el JavaScript de cada demostración, si la opción las usa
+  if (plantilla.usaDemos)
+    for (const p of proyectos) {
+      css += await leerSiExiste(join(RAIZ, 'proyectos', p.id, 'demo.css'));
+      js += await leerSiExiste(join(RAIZ, 'proyectos', p.id, 'demo.js'));
+    }
+  await writeFile(join(salida, 'estilos.css'), css + plantilla.estilosDeProyectos(proyectos));
   await writeFile(join(salida, 'web.js'), js);
-  await writeFile(join(salida, 'index.html'), pagina(proyectos));
+  await writeFile(join(salida, 'index.html'), plantilla.pagina(proyectos, elegir(todas, textos, 'los textos').textos));
+  // Para el probador: el mismo diseño con los textos de cada opción
+  for (const t of paginas ?? []) await writeFile(join(salida, `textos-${t}.html`), plantilla.pagina(await leerProyectos(datos, elegir(todas, t, 'los textos').textos), elegir(todas, t, 'los textos').textos));
   await writeFile(join(salida, '.nojekyll'), '');
   return proyectos;
 }
 
+export async function construirProbador(salida = join(RAIZ, 'probador')) {
+  const todas = await opciones();
+  const { pagina } = await import('./comun/probador.mjs');
+  await rm(salida, { recursive: true, force: true });
+  await mkdir(salida, { recursive: true });
+  for (const o of todas) await construir({ salida: join(salida, String(o.numero)), activa: { diseno: o.numero, textos: o.numero, paginas: todas.map((t) => t.numero) } });
+  await writeFile(join(salida, 'index.html'), pagina(todas, await leerJson(join(RAIZ, 'activa.json'))));
+  for (const f of ['probador.css', 'probador.js', 'icono.svg']) await cp(join(RAIZ, 'comun', f), join(salida, f));
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const proyectos = await construir({ github: process.argv.includes('--github') });
-  console.log(`Web creada en publico/ con ${proyectos.length} proyectos: ${proyectos.map((p) => p.nombre).join(', ')}`);
-  // Aviso útil al revisar el registro: qué repositorios salen solo con lo que dice GitHub
-  const sinFicha = proyectos.filter((p) => p.automatico).map((p) => p.id);
-  if (sinFicha.length) console.log(`Sin ficha propia (cajón automático): ${sinFicha.join(', ')}`);
+  if (process.argv.includes('--probador')) {
+    await construirProbador();
+    console.log('Todas las opciones, en probador/');
+  } else {
+    const proyectos = await construir({ github: process.argv.includes('--github') });
+    console.log(`Web creada en publico/ con ${proyectos.length} proyectos: ${proyectos.map((p) => p.nombre).join(', ')}`);
+    // Aviso útil al revisar el registro: qué repositorios salen solo con lo que dice GitHub
+    const sinFicha = proyectos.filter((p) => p.automatico).map((p) => p.id);
+    if (sinFicha.length) console.log(`Sin ficha propia (cajón automático): ${sinFicha.join(', ')}`);
+  }
 }
