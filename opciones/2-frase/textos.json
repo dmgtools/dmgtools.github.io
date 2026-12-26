@@ -1,0 +1,56 @@
+{
+  "nombre": "Conversados",
+  "titulo": "dmgtools: dime qué tienes y qué quieres hacer",
+  "descripcion": "¿Un PDF que no se deja cambiar? ¿Una foto con texto? ¿Una serie sin subtítulos? Programas gratuitos y de código abierto que arreglan una cosa cada uno.",
+  "titular": "Dime qué tienes y te digo con qué se arregla",
+  "lema": "Son programas gratuitos y de código abierto. Cada uno hace una sola cosa, y la hace en tu equipo.",
+  "buscar": "¿Qué te traes entre manos?",
+  "ejemplo": "Por ejemplo: una foto, una serie…",
+  "nada": "Para eso no tengo nada todavía.",
+  "proyectos": "Todo lo que puedes pedir",
+  "sistemas": "¿Y me funciona a mí?",
+  "comun": {
+    "titulo": "Antes de que lo preguntes",
+    "bloques": [
+      { "titulo": "¿Se suben mis documentos?", "texto": "No. Los PDF, las fotos y los escaneados se leen en tu propio equipo y de ahí no salen." },
+      { "titulo": "¿Qué me va a costar?", "texto": "Nada. No hay cuentas ni anuncios. Además, todos tienen licencia MIT: el código es público y puedes cambiarlo.", "textoSinMit": "Nada. No hay cuentas ni anuncios. Además, el código es público y puedes verlo cuando quieras." },
+      { "titulo": "¿Cómo sé que la descarga es la buena?", "texto": "Cada versión de las apps publica su suma SHA-256. Si coincide con la de tu archivo, es el original. En su documentación tienes los pasos." }
+    ]
+  },
+  "aviso": {
+    "titulo": "La letra pequeña, en tamaño normal.",
+    "texto": "Los programas se ofrecen «tal cual», sin garantías, y los usas bajo tu responsabilidad. En la medida en que lo permita la ley, el autor no responde de los daños ni de las pérdidas de datos que puedan causar."
+  },
+  "fichas": {
+    "pdf-editable": {
+      "resumen": "Te hace una copia del PDF en la que pulsas cualquier línea y escribes encima. Da igual que sea un escaneado.",
+      "tareas": ["Cambiar una línea de un PDF", "Arreglar un documento escaneado"],
+      "hechos": ["Las líneas se cambian, se mueven, se copian o se borran.", "Intenta que la letra nueva sea la misma que la del original.", "Le puedes dar una carpeta entera. Tu PDF de siempre se queda como estaba.", "Entiende el español y el catalán."]
+    },
+    "pdf-epub": {
+      "resumen": "Convierte el PDF en un libro electrónico de verdad: subes la letra y el texto se recoloca.",
+      "tareas": ["Leer un PDF sin hacer zoom", "Llevarme un PDF al lector de libros"],
+      "hechos": ["Le pone portada, índice y capítulos.", "Quita los números de página y las cabeceras, y junta las palabras partidas.", "También lee escaneados. Si es un cómic, deja cada página entera.", "Trabaja en castellano, catalán e inglés."]
+    },
+    "zarzaparrilla-ocr": {
+      "resumen": "Le das una foto, una captura o un PDF, y te devuelve el texto listo para copiar.",
+      "tareas": ["Copiar lo que pone en una foto", "Pasar un papel a Word"],
+      "hechos": ["Guarda el texto en cuatro formatos a la vez: .md, .txt, .epub y .docx.", "Puedes darle una carpeta entera, en español o en inglés.", "Si algo no se lee bien, te lo dice. No se lo inventa.", "Tiene la letra grande, y modo claro y oscuro."]
+    },
+    "bajar-subtitulos-esp-app": {
+      "resumen": "Le sueltas la película o la serie y te busca los subtítulos en castellano. En el de España, no en latino.",
+      "tareas": ["Ver una película con subtítulos en castellano", "Traducir unos subtítulos del inglés"],
+      "hechos": ["A veces el vídeo ya los trae dentro: es lo primero que mira.", "No se fía de la etiqueta. Lee el texto para saber si es castellano o latino.", "Si son de otro episodio o no cuadra la duración, los descarta.", "Les pone el nombre del vídeo para que el reproductor los encuentre."]
+    },
+    "bajar-subtitulos-esp": {
+      "resumen": "Si ya usas un agente de programación, pídeselo a él: con esta skill sabe buscar los subtítulos.",
+      "tareas": ["Pedirle los subtítulos a mi agente de IA"],
+      "hechos": ["Funciona con Claude Code, Codex y OpenCode.", "Elige los subtítulos igual que la app.", "Puedes repetirlo cuando quieras: nunca cambia un subtítulo por otro peor."]
+    },
+    "recomendador-series": {
+      "resumen": "Le dices cuánto rato tienes y cómo vas de fuerzas, y te dice qué ver esta noche.",
+      "tareas": ["Que alguien elija la película por mí"],
+      "hechos": ["Te da pocas opciones y ordenadas, para que no acabes dando vueltas.", "Aprende de lo que te gusta y evita lo que no soportas.", "Funciona sin configurar nada. Con una clave gratuita de TMDB mira el catálogo real de España.", "Lo que le cuentas se queda en tu navegador."]
+    }
+  }
+}

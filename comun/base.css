@@ -1,0 +1,26 @@
+/* Lo mínimo que comparten las opciones 2, 3 y 4 */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2,h3{text-wrap:balance}
+img,svg{display:block}
+a{color:inherit;text-underline-offset:.18em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saltar{position:absolute;left:12px;top:-90px;z-index:99;padding:12px 18px;background:#fff;color:#111;font-weight:700}
+.saltar:focus{top:12px}
+.letra{display:inline-grid;place-items:center;aspect-ratio:1;border-radius:22%;background:var(--color);color:#16181b;font-weight:800}
+.descargas{display:grid;gap:12px}
+.sistema{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:start}
+.sistema h4{padding-top:12px;font-size:16px}
+.sistema ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.boton{display:inline-flex;flex-direction:column;justify-content:center;min-height:48px;padding:6px 14px;line-height:1.2;text-decoration:none}
+.boton small{font-size:14px}
+.orden{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.orden code{flex:1 1 230px;font:15px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.copiar{min-height:44px;padding:0 18px;border:0;font-weight:700}
+@media(max-width:560px){.sistema{grid-template-columns:1fr;gap:4px}.sistema h4{padding:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

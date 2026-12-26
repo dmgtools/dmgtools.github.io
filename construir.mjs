@@ -54,9 +54,9 @@ export async function construir({ github = false, salida = join(RAIZ, 'publico')
   await rm(salida, { recursive: true, force: true });
   await mkdir(salida, { recursive: true });
   for (const [de, a] of [[join(opcion.carpeta, 'fuentes'), 'fuentes'], [join(opcion.carpeta, 'portada.png'), 'portada.png'], [join(RAIZ, 'comun', 'icono.svg'), 'icono.svg'], [join(DATOS, 'iconos'), 'iconos']])
-    await cp(de, join(salida, a), { recursive: true });
+    if (existsSync(de)) await cp(de, join(salida, a), { recursive: true });
 
-  let css = await readFile(join(opcion.carpeta, 'estilos.css'), 'utf8');
+  let css = (plantilla.usaBase ? await readFile(join(RAIZ, 'comun', 'base.css'), 'utf8') : '') + (await readFile(join(opcion.carpeta, 'estilos.css'), 'utf8'));
   let js = (await readFile(join(RAIZ, 'comun', 'base.js'), 'utf8')) + (await readFile(join(opcion.carpeta, 'web.js'), 'utf8'));
   // El CSS y el JavaScript de cada demostración, si la opción las usa
   if (plantilla.usaDemos)

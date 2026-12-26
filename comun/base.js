@@ -24,6 +24,7 @@ const dmg = {
   // ----- Las descargas de este sistema, destacadas
   const agente = navigator.userAgent;
   const sistema = /Android/.test(agente) ? 'Android' : /Windows/.test(agente) ? 'Windows' : /Mac OS X/.test(agente) && !/iPhone|iPad/.test(agente) ? 'macOS' : /Linux|X11/.test(agente) ? 'Linux' : '';
+  dmg.sistema = sistema;
   document.querySelectorAll(`.sistema[data-sistema="${sistema}"]`).forEach((s) => s.classList.add('mio'));
 
   for (const b of document.querySelectorAll('.copiar'))
