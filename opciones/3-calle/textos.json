@@ -1,0 +1,56 @@
+{
+  "nombre": "De barrio",
+  "titulo": "dmgtools: pequeños arreglos para el día a día",
+  "descripcion": "Programas gratuitos y de código abierto para salir de un apuro: un PDF que hay que corregir, una receta en una foto, una serie sin subtítulos o una noche sin saber qué ver.",
+  "titular": "Pequeños arreglos para el día a día",
+  "lema": "Programas gratuitos y de código abierto, hechos para sacarte de un apuro concreto.",
+  "buscar": "¿Qué andas buscando?",
+  "ejemplo": "Un libro, una receta, una serie…",
+  "nada": "Eso aún no se arregla por aquí.",
+  "proyectos": "Pasa y prueba",
+  "sistemas": "Dónde los puedes usar",
+  "comun": {
+    "titulo": "Las normas de la casa",
+    "bloques": [
+      { "titulo": "Tus papeles son tuyos", "texto": "Los PDF, las fotos y los escaneados se leen en tu propio equipo. Nadie más los ve, y no hay que apuntarse a nada." },
+      { "titulo": "Aquí se trabaja a la vista", "texto": "El código es público y todos tienen licencia MIT: puedes mirarlo, llevártelo y cambiarlo. Si algo no va, cuéntalo en su repositorio.", "textoSinMit": "El código es público: puedes mirarlo cuando quieras. Si algo no va, cuéntalo en su repositorio." },
+      { "titulo": "Comprueba lo que te llevas", "texto": "Cada versión de las apps lleva su suma SHA-256, que sirve para saber que nadie ha tocado el archivo. En su documentación está cómo mirarla." }
+    ]
+  },
+  "aviso": {
+    "titulo": "Se entregan tal cual, y se usan bajo tu responsabilidad.",
+    "texto": "No llevan garantía de ningún tipo. En la medida en que lo permita la ley, el autor no responde de los daños ni de las pérdidas de datos que puedan causar."
+  },
+  "fichas": {
+    "pdf-editable": {
+      "resumen": "Para ese recibo o ese contrato en PDF que tiene una línea mal. Haces una copia, pulsas la línea y la corriges.",
+      "tareas": ["Corregir un recibo en PDF", "Retocar un papel escaneado"],
+      "hechos": ["Cada línea se puede cambiar, mover, copiar o borrar.", "Procura escribir con la misma letra que tenía el original.", "Si tienes un montón, le das la carpeta entera. Los originales no se tocan.", "Lee papeles en español y en catalán, también escaneados."]
+    },
+    "pdf-epub": {
+      "resumen": "Para leer en el sofá ese PDF de letra diminuta. Lo convierte en un libro que se adapta a tu pantalla.",
+      "tareas": ["Hacer un libro con un PDF", "Leer un PDF en el sofá"],
+      "hechos": ["El libro sale con portada, índice y capítulos.", "Quita lo que estorba: cabeceras, pies y números de página.", "Los escaneados también los lee. Los cómics los deja página a página.", "Sabe castellano, catalán e inglés."]
+    },
+    "zarzaparrilla-ocr": {
+      "resumen": "Para la receta de la abuela que solo tienes en foto. Lee lo que pone y te lo da escrito.",
+      "tareas": ["Pasar a limpio la foto de una receta", "Sacar el texto de una captura"],
+      "hechos": ["Te lo guarda de cuatro maneras: .md, .txt, .epub y .docx, para abrirlo con Word.", "Vale para una foto suelta o para una carpeta entera, en español e inglés.", "Cuando un trozo no se lee bien, avisa. No se inventa nada.", "Se ve con letra grande, de día y de noche."]
+    },
+    "bajar-subtitulos-esp-app": {
+      "resumen": "Para ver la serie en versión original sin perderte. Busca los subtítulos en castellano, como se habla en España.",
+      "tareas": ["Ver una serie en versión original", "Poner en castellano unos subtítulos en inglés"],
+      "hechos": ["Primero mira si el vídeo ya los traía. Si no, sale a buscarlos.", "Distingue el castellano del latino leyendo el texto, no la etiqueta.", "No te da los de otro episodio ni los que no cuadran en duración.", "Los deja con el nombre del vídeo, y el reproductor los pone solo."]
+    },
+    "bajar-subtitulos-esp": {
+      "resumen": "Para quien ya tiene un agente que le hace recados en el ordenador. Le enseña a buscar subtítulos en castellano.",
+      "tareas": ["Mandar a mi agente a por subtítulos"],
+      "hechos": ["Se entiende con Claude Code, Codex y OpenCode.", "Escoge igual de bien que la app: trabajan con lo mismo.", "Puedes mandarlo las veces que quieras. Nunca cambia un subtítulo por otro peor."]
+    },
+    "recomendador-series": {
+      "resumen": "Para esas noches de media hora pasando carteles. Dices cómo vienes y te recomienda qué poner.",
+      "tareas": ["Saber qué poner esta noche"],
+      "hechos": ["Cuenta con el rato que tienes y con lo cansado que vienes.", "Se acuerda de lo que te gustó y de lo que no aguantas.", "Funciona nada más abrirla. Con una clave gratuita de TMDB mira lo que hay en España.", "Tus gustos se quedan en tu navegador, y se puede instalar en el móvil."]
+    }
+  }
+}
