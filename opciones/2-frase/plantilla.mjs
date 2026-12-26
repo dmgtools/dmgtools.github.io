@@ -2,6 +2,7 @@
 import { COLUMNAS, GITHUB, acciones, bloques, documento, e, enlaceCodigo, hechos, icono, nuevaPestana, version } from '../../comun/html.mjs';
 import { escenas, frasesDe } from './escenas.mjs';
 
+export const nombre = 'La frase';
 export const usaBase = true;
 const COLORES = ['#ff9fc6', '#8fd0ff', '#ffb43d', '#7fe0ad', '#c8b4ff', '#ff8e70', '#ffe14d', '#8ee3e3'];
 
@@ -17,7 +18,7 @@ const resultado = (p, i) => `
 <article class="resultado p${i}" id="${e(p.id)}" data-i="${i}" aria-labelledby="t-${e(p.id)}">
   <div class="datos">
     <h2 id="t-${e(p.id)}">${icono(p, 52)}<span>${e(p.nombre)}</span></h2>
-    <p class="resumen">${e(p.resumen)}</p>${acciones(p)}
+    <p class="resumen">${e(p.resumen)}</p>${acciones(p, 'h3')}
     <p class="ficha">${version(p)}. ${enlaceCodigo(p)}</p>
   </div>
   ${comparar(p)}

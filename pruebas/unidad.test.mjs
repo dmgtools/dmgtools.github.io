@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { construir } from '../construir.mjs';
+import { construir, opciones } from '../construir.mjs';
 import { elegirIcono, leerGitHub } from '../github.mjs';
 import { enElCarro } from '../opciones/1-carro/plantilla.mjs';
 import { clasificarDescargas, colorDeEspuma, contraste, enlaceSeguro, nombreLegible } from '../proyecto.mjs';
@@ -11,48 +11,66 @@ import { nuevo } from './ejemplos.mjs';
 
 const guardados = JSON.parse(await readFile(new URL('../datos/github.json', import.meta.url), 'utf8'));
 
-async function web(t, datos) {
+async function web(t, activa, datos = guardados) {
   const salida = await mkdtemp(join(tmpdir(), 'dmgtools-'));
   t.after(() => rm(salida, { recursive: true, force: true }));
-  const proyectos = await construir({ salida, datos });
+  const proyectos = await construir({ salida, datos, activa });
   return { proyectos, salida, html: await readFile(join(salida, 'index.html'), 'utf8'), css: await readFile(join(salida, 'estilos.css'), 'utf8') };
 }
+const todas = await opciones();
 
-test('un repositorio nuevo sin ficha sale solo, al final, con sus descargas', async (t) => {
-  const { proyectos, html } = await web(t, [nuevo(), ...guardados]);
-  assert.equal(proyectos.at(-1).id, 'mi-app-nueva');
-  assert.match(html, /<article class="herramienta[^>]*id="mi-app-nueva"/);
-  assert.match(html, /Mi app nueva/);
-  assert.match(html, /Versión 0\.1\.0, del 2 de marzo de 2027/);
-  assert.match(html, /a\.exe/);
-  assert.doesNotMatch(html, /SHA256SUMS\.txt"/);
+for (const { numero: diseno, nombre } of todas) {
+  const activa = { diseno, textos: diseno };
+
+  test(`${nombre}: un repositorio nuevo sin ficha sale solo, al final, con sus descargas`, async (t) => {
+    const { proyectos, html } = await web(t, activa, [nuevo(), ...guardados]);
+    assert.equal(proyectos.at(-1).id, 'mi-app-nueva');
+    assert.match(html, /<article class="[^>]*id="mi-app-nueva"/);
+    assert.match(html, /Mi app nueva/);
+    assert.match(html, /0\.1\.0/);
+    assert.match(html, /2 de marzo de 2027/);
+    assert.match(html, /a\.exe/);
+    assert.doesNotMatch(html, /SHA256SUMS\.txt"/);
+  });
+
+  test(`${nombre}: un repositorio sin versiones, sin descripción y sin licencia no rompe la web`, async (t) => {
+    const { html } = await web(t, activa, [nuevo({ version: null, descripcion: '', licencia: null, lenguaje: null, temas: [] })]);
+    assert.match(html, /1 de marzo de 2027/);
+    assert.doesNotMatch(html, /undefined|\bnull\b|NaN/);
+    assert.doesNotMatch(html, /todos (los casos|tienen licencia)|MIT en todos/i);
+  });
+
+  test(`${nombre}: el texto que viene de GitHub se escapa`, async (t) => {
+    const { html } = await web(t, activa, [nuevo({ descripcion: '<script>alert(1)</script>"><img src=x onerror=alert(1)>', web: 'javascript:alert(1)' })]);
+    assert.doesNotMatch(html, /<script>alert|<img src=x|javascript:/);
+  });
+
+  test(`${nombre}: con los textos de cualquier opción, cumple la política de seguridad y no le falta nada`, async (t) => {
+    for (const { numero: textos } of todas) {
+      const { html, css, salida } = await web(t, { diseno, textos });
+      assert.match(html, /default-src 'none'/);
+      assert.doesNotMatch(html, /\sstyle=|\son[a-z]+=|<style/);
+      assert.equal(html.match(/<script/g).length, 1);
+      assert.doesNotMatch(html, /undefined|NaN|\[object/);
+      const pedidos = [...html.matchAll(/(?:src|href)="(?!https:|#|\.\/)([^"]+)"/g), ...css.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
+      const hay = new Set((await readdir(salida, { recursive: true })).map((f) => f.replaceAll('\\', '/')));
+      for (const f of new Set([...pedidos, 'portada.png'])) assert.ok(hay.has(f), `falta ${f}`);
+      const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+      assert.equal(new Set(ids).size, ids.length, 'hay identificadores repetidos');
+    }
+  });
+}
+
+test('todos los textos tienen las mismas piezas, para poder combinarlos', async () => {
+  const piezas = ({ fichas, ...o }) => JSON.stringify(Object.keys(o).sort()) + o.comun.bloques.length;
+  for (const { textos } of todas) assert.equal(piezas(textos), piezas(todas[0].textos));
+  const conFicha = (await readdir(new URL('../proyectos/', import.meta.url))).sort();
+  for (const { textos } of todas.slice(1)) assert.deepEqual(Object.keys(textos.fichas).sort(), conFicha);
 });
 
-test('un repositorio sin versiones, sin descripción y sin licencia no rompe la web', async (t) => {
-  const { html } = await web(t, [nuevo({ version: null, descripcion: '', licencia: null, lenguaje: null, temas: [] })]);
-  assert.match(html, /Publicado el 1 de marzo de 2027/);
-  assert.doesNotMatch(html, /undefined|\bnull\b|NaN/);
-  assert.doesNotMatch(html, /Todos tienen licencia MIT/);
-});
-
-test('el texto que viene de GitHub se escapa', async (t) => {
-  const { html } = await web(t, [nuevo({ descripcion: '<script>alert(1)</script>"><img src=x onerror=alert(1)>', web: 'javascript:alert(1)' })]);
-  assert.doesNotMatch(html, /<script>alert|<img src=x|javascript:/);
-});
-
-test('la política de seguridad se cumple: sin estilos ni código dentro del HTML', async (t) => {
-  const { html } = await web(t, guardados);
-  assert.match(html, /default-src 'none'/);
-  assert.doesNotMatch(html, /\sstyle=|\son[a-z]+=|<style/);
-  assert.equal(html.match(/<script/g).length, 1);
-  assert.doesNotMatch(html, /undefined|NaN|\[object/);
-});
-
-test('todos los archivos que pide la página existen', async (t) => {
-  const { html, css, salida } = await web(t, guardados);
-  const pedidos = [...html.matchAll(/(?:src|href)="(?!https:|#|\.\/)([^"]+)"/g), ...css.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
-  const hay = new Set((await readdir(salida, { recursive: true })).map((f) => f.replaceAll('\\', '/')));
-  for (const f of new Set([...pedidos, 'portada.png'])) assert.ok(hay.has(f), `falta ${f}`);
+test('activa.json pide una opción que existe', async () => {
+  const { diseno, textos } = JSON.parse(await readFile(new URL('../activa.json', import.meta.url), 'utf8'));
+  for (const n of [diseno, textos]) assert.ok(todas.some((o) => o.numero === n), String(n));
 });
 
 test('con más de nueve proyectos, los más recientes están en el carro', () => {

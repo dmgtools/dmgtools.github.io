@@ -2,6 +2,7 @@
 import { COLUMNAS, GITHUB, acciones, bloques, documento, e, enlaceCodigo, hechos, icono, nuevaPestana, palabras, version } from '../../comun/html.mjs';
 import { arbol, fachada, farola, robot, seAlquila, tienda } from './tiendas.mjs';
 
+export const nombre = 'La calle';
 export const usaBase = true;
 export const usaDemos = true;
 export const estilosDeProyectos = (proyectos) => '\n' + proyectos.map((p, i) => `.p${i}{--color:${tienda(p, i).pared}}`).join('\n') + '\n';

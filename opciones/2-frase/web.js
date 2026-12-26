@@ -13,10 +13,10 @@
   const elegir = (frase, avisar = true) => {
     tengo.textContent = frase.tengo;
     quiero.textContent = frase.quiero;
-    for (const b of deTengo) b.toggleAttribute('aria-current', b.dataset.v === frase.tengo);
+    for (const b of deTengo) b.setAttribute('aria-current', b.dataset.v === frase.tengo);
     for (const f of frases) {
       f.boton.parentElement.hidden = f.tengo !== frase.tengo;
-      f.boton.toggleAttribute('aria-current', f === frase);
+      f.boton.setAttribute('aria-current', f === frase);
     }
     const r = resultados.find((x) => x.id === frase.id);
     for (const x of resultados) x.classList.toggle('elegido', x === r);

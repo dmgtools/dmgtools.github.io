@@ -15,12 +15,12 @@ button{cursor:pointer}
 .letra{display:inline-grid;place-items:center;aspect-ratio:1;border-radius:22%;background:var(--color);color:#16181b;font-weight:800}
 .descargas{display:grid;gap:12px}
 .sistema{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:start}
-.sistema h4{padding-top:12px;font-size:16px}
+.sistema :is(h3,h4){padding-top:12px;font-size:16px}
 .sistema ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
 .boton{display:inline-flex;flex-direction:column;justify-content:center;min-height:48px;padding:6px 14px;line-height:1.2;text-decoration:none}
 .boton small{font-size:14px}
 .orden{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .orden code{flex:1 1 230px;font:15px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .copiar{min-height:44px;padding:0 18px;border:0;font-weight:700}
-@media(max-width:560px){.sistema{grid-template-columns:1fr;gap:4px}.sistema h4{padding:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media(max-width:560px){.sistema{grid-template-columns:1fr;gap:4px}.sistema :is(h3,h4){padding:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

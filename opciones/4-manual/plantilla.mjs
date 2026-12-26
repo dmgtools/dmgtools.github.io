@@ -2,6 +2,7 @@
 import { COLUMNAS, GITHUB, acciones, bloques, documento, e, enlaceCodigo, fecha, hechos, icono, nuevaPestana, palabras } from '../../comun/html.mjs';
 import { pasos, robot } from './dibujos.mjs';
 
+export const nombre = 'El manual';
 export const usaBase = true;
 export const estilosDeProyectos = (proyectos) => '\n' + proyectos.map((p, i) => `.p${i}{--color:${p.color}}`).join('\n') + '\n';
 
@@ -50,7 +51,7 @@ export const pagina = (proyectos, t) => {
   </section>
   <section class="sistemas" id="sistemas" aria-labelledby="h-sistemas">
     <h2 id="h-sistemas">${e(t.sistemas)}</h2>
-    <div class="rollo" tabindex="0" role="region" aria-labelledby="h-sistemas"><table><thead><tr><th scope="col">Programa</th>${sistemas.map((s) => `<th scope="col" data-sistema="${s}">${s}</th>`).join('')}<th scope="col">Uso de internet</th></tr></thead>
+    <div class="rollo" tabindex="0" role="region" aria-label="Tabla: ${e(t.sistemas)}"><table><thead><tr><th scope="col">Programa</th>${sistemas.map((s) => `<th scope="col" data-sistema="${s}">${s}</th>`).join('')}<th scope="col">Uso de internet</th></tr></thead>
     <tbody>${proyectos.map((p) => `<tr><th scope="row"><a href="#${e(p.id)}">${e(p.nombre)}</a></th>${sistemas.map((s) => `<td data-sistema="${s}">${p.para.includes(s) ? SI : '<span class="oculto">No</span>'}</td>`).join('')}<td class="larga">${e(p.internet ?? 'Consulta su documentación')}</td></tr>`).join('')}</tbody></table></div>
   </section>
   <section class="comun" aria-labelledby="h-comun"><h2 id="h-comun">${e(t.comun.titulo)}</h2><div class="tres">${bloques(t, proyectos)}</div></section>

@@ -18,20 +18,20 @@ export const version = (p) => (p.version ? `Versión ${e(p.version.numero)}, del
 export const hechos = (p) => (p.hechos.length ? `<ul class="hechos">${p.hechos.map((h) => `<li>${e(h)}</li>`).join('')}</ul>` : '');
 export const palabras = (p, tarea = '') => e(`${tarea} ${p.tareas.join(' ')} ${p.nombre} ${p.resumen} ${p.busqueda}`);
 
-const descargas = (p) =>
+const descargas = (p, h) =>
   p.descargas
     .map(
-      (d) => `<div class="sistema" data-sistema="${e(d.sistema)}"><h4>${e(d.sistema)}</h4><ul>${d.archivos
+      (d) => `<div class="sistema" data-sistema="${e(d.sistema)}"><${h}>${e(d.sistema)}</${h}><ul>${d.archivos
         .map((a) => `<li><a class="boton" href="${e(a.enlace)}"><span class="oculto">Descargar ${e(p.nombre)} para ${e(d.sistema)}: </span><strong>${e(a.nombre)}</strong> <small>${e(a.detalle)}, ${a.megas}&nbsp;MB</small></a></li>`)
         .join('')}</ul></div>`,
     )
     .join('');
 
 /** Lo que se puede hacer con un proyecto: copiar su orden, abrirlo o descargarlo. */
-export const acciones = (p) => `
+export const acciones = (p, encabezado = 'h4') => `
       ${p.instalar ? `<div class="orden"><code>${e(p.instalar)}</code><button type="button" class="copiar" data-copia="${e(p.instalar)}">Copiar</button></div>` : ''}
       ${p.web ? `<p class="acciones"><a class="boton abrir" href="${e(p.web)}" ${nuevaPestana}><strong>Abrir ${e(p.nombre)}</strong> <small>En otra pestaña, sin instalar nada</small></a></p>` : ''}
-      ${p.descargas.length ? `<div class="descargas">${descargas(p)}</div>` : ''}`;
+      ${p.descargas.length ? `<div class="descargas">${descargas(p, encabezado)}</div>` : ''}`;
 
 export const enlaceCodigo = (p, texto = 'Código y documentación') => `<a href="${e(p.codigo)}" ${nuevaPestana}>${texto}<span class="oculto"> de ${e(p.nombre)}</span></a>`;
 

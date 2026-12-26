@@ -1,0 +1,16 @@
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#53575e;color:#fff;font:16px/1.4 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:8px 16px 10px;background:#25282d}
+h1{margin:0;font-size:18px}header p{margin:0;font-size:15px}
+fieldset{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0;padding:0;border:0;min-width:0}
+legend{float:left;margin-right:4px;padding:0;font-size:15px;color:#d3d7de}
+label{position:relative;display:inline-flex}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+label span{display:flex;align-items:center;min-height:36px;padding:0 12px;border-radius:7px;background:#3c4149;font-size:15px}
+label:hover span{background:#4d535d}input:checked+span{background:#fff;color:#16181b;font-weight:650}
+input:focus-visible+span{outline:3px solid #ffd34d;outline-offset:2px}
+main{flex:1;min-height:0;display:flex;justify-content:center}
+iframe{width:100%;height:100%;border:0;background:#fff}
+.movil iframe{width:min(100%,390px);height:min(100%,844px);margin:auto;border-radius:12px}
+@media(max-width:700px){header{max-height:46vh;overflow:auto;gap:6px 14px;padding:6px 10px}label span{padding:0 9px}}

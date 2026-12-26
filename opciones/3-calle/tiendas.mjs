@@ -19,7 +19,7 @@ const TIENDAS = {
   'pdf-editable': { oficio: 'Papelería', escaparate: 'papeleria', pared: '#e97e63', toldo: '#1f6f78', alto: 470, pisos: 'balcon' },
   'pdf-epub': { oficio: 'Librería', escaparate: 'libreria', pared: '#f2c057', toldo: '#b8402f', alto: 420, pisos: 'persianas' },
   'zarzaparrilla-ocr': { oficio: 'Fotos y copias', escaparate: 'fotos', pared: '#74b58f', toldo: '#22304a', alto: 500, pisos: 'balcon' },
-  'bajar-subtitulos-esp-app': { oficio: 'Cine en versión original', escaparate: 'cine', pared: '#d9607c', toldo: '#22304a', alto: 440, pisos: 'marquesina' },
+  'bajar-subtitulos-esp-app': { oficio: 'Cine en versión original', escaparate: 'cine', pared: '#ea879d', toldo: '#22304a', alto: 440, pisos: 'marquesina' },
   'bajar-subtitulos-esp': { oficio: 'Recados', escaparate: 'recados', pared: '#8fb6e0', toldo: '#d9573f', alto: 400, pisos: 'persianas' },
   'recomendador-series': { oficio: 'Videoclub', escaparate: 'videoclub', pared: '#b79ad6', toldo: '#e0a42b', alto: 480, pisos: 'balcon' },
 };

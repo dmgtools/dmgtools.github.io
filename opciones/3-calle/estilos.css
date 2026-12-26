@@ -20,7 +20,7 @@ h1{font-size:clamp(33px,4.1vw,56px)}
 .buscador input{display:block;width:100%;height:54px;margin:5px 0 7px;padding:4px 16px 0;border:3px solid var(--tinta);border-radius:8px;background:#fff;color:#1c2a44;font-size:19px;font-weight:600}
 .buscador input::placeholder{color:#59647a;opacity:1;font-weight:500}
 .buscador p{font-size:16px;font-weight:600}
-.astro{position:absolute;top:84px;left:47%;width:96px;height:96px;border-radius:50%;background:light-dark(#ffe06a,#f6efd4);box-shadow:light-dark(0 0 0 18px #ffe06a55,inset -18px -6px 0 0 #cfc7a5)}
+.astro{position:absolute;top:84px;left:49.5%;width:96px;height:96px;border-radius:50%;background:light-dark(#ffe06a,#f6efd4);box-shadow:light-dark(0 0 0 18px #ffe06a55,inset -18px -6px 0 0 #cfc7a5)}
 .lejos{position:absolute;inset:auto -20% calc(var(--alto)*.5) -5%;height:calc(var(--alto)*.62);background:light-dark(#5fbbd0,#1d2759);clip-path:polygon(0 60%,4% 60%,4% 30%,9% 30%,9% 52%,14% 52%,14% 18%,17% 18%,18% 4%,19% 18%,22% 18%,22% 48%,29% 48%,29% 34%,35% 34%,35% 58%,41% 58%,41% 26%,47% 26%,47% 44%,53% 44%,53% 12%,58% 12%,58% 40%,64% 40%,64% 56%,70% 56%,70% 28%,76% 28%,76% 46%,82% 46%,82% 20%,87% 20%,87% 50%,93% 50%,93% 34%,100% 34%,100% 100%,0 100%)}
 .calle{position:relative;z-index:2;margin-top:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;border-bottom:22px solid var(--acera);scroll-padding:0 max(20px,calc(50vw - 640px))}
 .calle::-webkit-scrollbar{display:none}.calle:focus-visible{outline-offset:-6px}

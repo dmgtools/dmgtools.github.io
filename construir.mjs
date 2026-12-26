@@ -65,6 +65,8 @@ export async function construir({ github = false, salida = join(RAIZ, 'publico')
       js += await leerSiExiste(join(RAIZ, 'proyectos', p.id, 'demo.js'));
     }
   await writeFile(join(salida, 'estilos.css'), css + plantilla.estilosDeProyectos(proyectos));
+  // El probador elige entre claro y oscuro sin tocar el sistema
+  if (paginas) js += await readFile(join(RAIZ, 'comun', 'probador-marco.js'), 'utf8');
   await writeFile(join(salida, 'web.js'), js);
   await writeFile(join(salida, 'index.html'), plantilla.pagina(proyectos, elegir(todas, textos, 'los textos').textos));
   // Para el probador: el mismo diseño con los textos de cada opción
@@ -76,6 +78,7 @@ export async function construir({ github = false, salida = join(RAIZ, 'publico')
 export async function construirProbador(salida = join(RAIZ, 'probador')) {
   const todas = await opciones();
   const { pagina } = await import('./comun/probador.mjs');
+  for (const o of todas) o.diseno = (await import(pathToFileURL(join(o.carpeta, 'plantilla.mjs')))).nombre;
   await rm(salida, { recursive: true, force: true });
   await mkdir(salida, { recursive: true });
   for (const o of todas) await construir({ salida: join(salida, String(o.numero)), activa: { diseno: o.numero, textos: o.numero, paginas: todas.map((t) => t.numero) } });

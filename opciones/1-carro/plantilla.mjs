@@ -1,6 +1,7 @@
 // Opción 1: el carro de herramientas. Cada proyecto es un cajón con una demostración.
 import { COLUMNAS, GITHUB, acciones, bloques, documento, e, enlaceCodigo, hechos, icono, nuevaPestana, version } from '../../comun/html.mjs';
 
+export const nombre = 'El carro';
 export const usaDemos = true;
 const MAXIMO_EN_EL_CARRO = 9;
 
@@ -135,7 +136,7 @@ ${dibujos}
 </header>
 <main>
   <section class="herramientas" id="herramientas" aria-labelledby="h-herramientas">
-    <h2 id="h-herramientas">${e(t.proyectos)}</h2>
+    <h2 id="h-herramientas">Pruébalos aquí</h2>
     <p class="bajo">Cada cajón trae una muestra que funciona en esta página. Son ejemplos inventados: no se sube ni se guarda nada.</p>
     ${proyectos.map(cajon).join('')}
     <div class="libre"><span class="tirador" aria-hidden="true"></span><p><strong>Este cajón está libre.</strong> El próximo proyecto que se publique aparecerá aquí.</p></div>

@@ -69,8 +69,8 @@ export function robot(proyectos) {
     const derecha = i % 2 === 0;
     const [bx, borde] = derecha ? [656, X + W + F] : [226, X];
     const cy = y + ALTO / 2 - (derecha ? F * 0.25 : 0);
-    return `<a class="pieza" href="#${e(p.id)}" data-id="${e(p.id)}" aria-label="${i + 1}, ${e(p.nombre)}"><g class="movil">${caja(y, ALTO, `<g transform="translate(${X + 8} ${y + 2})">${FRENTES[p.id] ?? '<circle cx="28" cy="18" r="10"/><path class="t" d="M50 18h28M64 4v28"/><path d="M92 18h32"/>'}</g><circle cx="${X + W - 24}" cy="${y + ALTO / 2}" r="6"/>`)}</g>
-    <path class="guia" d="M${borde} ${cy}H${derecha ? bx - 19 : bx + 19}"/><circle class="globo" cx="${bx}" cy="${cy}" r="19"/><text class="n" x="${bx}" y="${cy + 7}" text-anchor="middle">${i + 1}</text><text class="nombre" x="${derecha ? bx + 30 : bx - 30}" y="${cy + 7}" text-anchor="${derecha ? 'start' : 'end'}">${e(p.corto)}</text></a>`;
+    return `<a class="pieza" href="#${e(p.id)}" data-id="${e(p.id)}"><g class="movil">${caja(y, ALTO, `<g transform="translate(${X + 8} ${y + 2})">${FRENTES[p.id] ?? '<circle cx="28" cy="18" r="10"/><path class="t" d="M50 18h28M64 4v28"/><path d="M92 18h32"/>'}</g><circle cx="${X + W - 24}" cy="${y + ALTO / 2}" r="6"/>`)}</g>
+    <path class="guia" d="M${borde} ${cy}H${derecha ? bx - 19 : bx + 19}"/><circle class="globo" cx="${bx}" cy="${cy}" r="19"/><text class="n" x="${bx}" y="${cy + 7}" text-anchor="middle">${i + 1}</text> <text class="nombre" x="${derecha ? bx + 30 : bx - 30}" y="${cy + 7}" text-anchor="${derecha ? 'start' : 'end'}">${e(p.corto)}</text></a>`;
   });
   const cx = X + W / 2;
   return `<svg class="robot" viewBox="0 0 880 ${alto}" role="group" aria-label="Robot desmontado: cada pieza lleva a un programa">
