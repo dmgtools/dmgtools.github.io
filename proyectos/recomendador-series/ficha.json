@@ -1,0 +1,16 @@
+{
+  "orden": 60,
+  "nombre": "Cartelera",
+  "icono": "public/icon.svg",
+  "color": "#e2a83b",
+  "resumen": "Te dice qué serie o película ver hoy en tus plataformas, sin dar vueltas por los menús.",
+  "tareas": ["Elegir qué ver esta noche"],
+  "hechos": [
+    "Le dices cuánto tiempo y cuánta energía tienes, y te da opciones ordenadas.",
+    "Aprende de lo que valoras y evita lo que no soportas.",
+    "Funciona al momento. Con una clave gratuita de TMDB consulta el catálogo real de España.",
+    "Tu perfil se queda en tu navegador. Se puede instalar en el móvil."
+  ],
+  "internet": "Para abrirla y consultar el catálogo",
+  "probar": "Di qué te apetece y mira qué sale."
+}

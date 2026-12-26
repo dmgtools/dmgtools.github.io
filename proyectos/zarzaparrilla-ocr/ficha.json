@@ -1,0 +1,17 @@
+{
+  "orden": 30,
+  "nombre": "Zarzaparrilla OCR",
+  "corto": "Zarzaparrilla",
+  "icono": "packaging/icono/zarzaparrilla.svg",
+  "color": "#e0a42b",
+  "resumen": "Saca el texto de fotos, capturas y PDF, y lo guarda en cuatro formatos.",
+  "tareas": ["Sacar el texto de una foto", "Copiar el texto de una captura", "Pasar un escaneado a Word"],
+  "hechos": [
+    "Cada original da un .md, un .txt, un .epub y un .docx con su mismo nombre.",
+    "Lee archivos sueltos o una carpeta entera, en español e inglés.",
+    "Si una parte no se leía bien, lo avisa. No corrige ni inventa.",
+    "Letra grande, modo claro y oscuro."
+  ],
+  "internet": "No la usa",
+  "probar": "Lee la foto y elige en qué formato quieres el texto."
+}

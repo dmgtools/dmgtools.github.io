@@ -1,0 +1,17 @@
+{
+  "orden": 20,
+  "nombre": "Conversor PDF a EPUB",
+  "corto": "PDF a EPUB",
+  "icono": "ui/icono/pdf-epub.svg",
+  "color": "#4c8dff",
+  "resumen": "Convierte tus PDF en libros electrónicos que se leen bien en el móvil y en el lector.",
+  "tareas": ["Leer un PDF en el lector de libros", "Pasar un PDF a EPUB en el móvil"],
+  "hechos": [
+    "Hace un EPUB con portada, índice, capítulos y párrafos que fluyen.",
+    "Quita cabeceras, pies y números de página, y une las palabras partidas.",
+    "Reconoce el texto de los escaneados. Los cómics van página a página.",
+    "En castellano, catalán e inglés."
+  ],
+  "internet": "Solo para buscar versiones nuevas",
+  "probar": "Sube el tamaño de la letra y mira qué le pasa a cada uno."
+}

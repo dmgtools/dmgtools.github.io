@@ -1,0 +1,11 @@
+
+/* bajar-subtitulos-esp (skill) */
+.demo-bajar-subtitulos-esp .charla{display:grid;gap:16px;max-width:500px;margin:auto}
+.demo-bajar-subtitulos-esp .charla>*{padding:16px 20px;border-radius:18px;box-shadow:0 14px 26px -12px #0009}
+.demo-bajar-subtitulos-esp p{margin:0}
+.demo-bajar-subtitulos-esp .tu{justify-self:end;background:#16181b;color:#fff;font-weight:650;font-size:18px;border-bottom-right-radius:3px}
+.demo-bajar-subtitulos-esp .agente{background:#fff;color:#16181b;border-bottom-left-radius:3px}
+.demo-bajar-subtitulos-esp ul{list-style:none;margin:14px 0;padding:0}
+.demo-bajar-subtitulos-esp li{display:grid;grid-template-columns:104px 1fr;gap:0 14px;align-items:center;padding:8px 0;border-top:1px solid #d5dadf}
+.demo-bajar-subtitulos-esp li span{font-weight:650;overflow-wrap:anywhere}.demo-bajar-subtitulos-esp small{grid-column:2;font-size:14px;color:#4a525c}
+.demo-bajar-subtitulos-esp b{grid-row:span 2;padding:4px 0;border-radius:4px;text-align:center;font-size:14px}.demo-bajar-subtitulos-esp .v{background:#d3f0df;color:#0c5230}.demo-bajar-subtitulos-esp .a{background:#ffe7b0;color:#6a4300}

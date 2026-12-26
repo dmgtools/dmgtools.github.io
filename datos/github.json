@@ -1,0 +1,483 @@
+[
+  {
+    "nombre": "bajar-subtitulos-esp",
+    "descripcion": "Skill para Claude Code, Codex y OpenCode que descarga subtítulos en castellano (España) para películas y series, leyendo también las pistas incrustadas en MKV/MP4. También solo inglés, o traducido al castellano sin conexión",
+    "web": null,
+    "temas": [
+      "agent-skill",
+      "agent-skills",
+      "castellano",
+      "claude-code",
+      "claude-skills",
+      "codex",
+      "opencode",
+      "skills",
+      "spanish",
+      "subtitles",
+      "subtitulos"
+    ],
+    "lenguaje": "Python",
+    "licencia": "MIT",
+    "creado": "2026-11-14T13:04:13Z",
+    "icono": true,
+    "version": {
+      "etiqueta": "v1.5.2",
+      "fecha": "2026-12-22T16:23:06Z",
+      "archivos": []
+    }
+  },
+  {
+    "nombre": "bajar-subtitulos-esp-app",
+    "descripcion": "Bajar Subtítulos ESP: app de Windows / Linux para descargar subtítulos en castellano (basada en la skill bajar-subtitulos-esp)",
+    "web": null,
+    "temas": [
+      "addic7ed",
+      "castellano",
+      "claude",
+      "desktop-app",
+      "drag-and-drop",
+      "mkv",
+      "opensubtitles",
+      "pyside6",
+      "python",
+      "qt6",
+      "spain",
+      "spanish",
+      "srt",
+      "subliminal",
+      "subtitle-downloader",
+      "subtitles",
+      "subtitulos",
+      "windows",
+      "windows-app"
+    ],
+    "lenguaje": "Python",
+    "licencia": "MIT",
+    "creado": "2026-11-21T08:53:27Z",
+    "icono": true,
+    "version": {
+      "etiqueta": "v3.0.5",
+      "fecha": "2026-12-22T16:08:25Z",
+      "archivos": [
+        {
+          "nombre": "BajarSubtitulosESP-3.0.5-linux-amd64.deb",
+          "bytes": 76210592,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/BajarSubtitulosESP-3.0.5-linux-amd64.deb"
+        },
+        {
+          "nombre": "BajarSubtitulosESP-3.0.5-linux-amd64.deb.minisig",
+          "bytes": 335,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/BajarSubtitulosESP-3.0.5-linux-amd64.deb.minisig"
+        },
+        {
+          "nombre": "BajarSubtitulosESP-3.0.5-linux-x86_64.AppImage",
+          "bytes": 75516408,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/BajarSubtitulosESP-3.0.5-linux-x86_64.AppImage"
+        },
+        {
+          "nombre": "BajarSubtitulosESP-3.0.5-linux-x86_64.AppImage.minisig",
+          "bytes": 341,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/BajarSubtitulosESP-3.0.5-linux-x86_64.AppImage.minisig"
+        },
+        {
+          "nombre": "BajarSubtitulosESP-3.0.5-linux-x86_64.rpm",
+          "bytes": 85060127,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/BajarSubtitulosESP-3.0.5-linux-x86_64.rpm"
+        },
+        {
+          "nombre": "BajarSubtitulosESP-3.0.5-linux-x86_64.rpm.minisig",
+          "bytes": 336,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/BajarSubtitulosESP-3.0.5-linux-x86_64.rpm.minisig"
+        },
+        {
+          "nombre": "BajarSubtitulosESP-3.0.5-linux-x86_64.tar.gz",
+          "bytes": 91444759,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/BajarSubtitulosESP-3.0.5-linux-x86_64.tar.gz"
+        },
+        {
+          "nombre": "BajarSubtitulosESP-3.0.5-linux-x86_64.tar.gz.minisig",
+          "bytes": 339,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/BajarSubtitulosESP-3.0.5-linux-x86_64.tar.gz.minisig"
+        },
+        {
+          "nombre": "BajarSubtitulosESP-3.0.5-windows-instalador.exe",
+          "bytes": 47601125,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/BajarSubtitulosESP-3.0.5-windows-instalador.exe"
+        },
+        {
+          "nombre": "BajarSubtitulosESP-3.0.5-windows-instalador.exe.minisig",
+          "bytes": 342,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/BajarSubtitulosESP-3.0.5-windows-instalador.exe.minisig"
+        },
+        {
+          "nombre": "BajarSubtitulosESP-3.0.5-windows-portable.zip",
+          "bytes": 70141338,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/BajarSubtitulosESP-3.0.5-windows-portable.zip"
+        },
+        {
+          "nombre": "BajarSubtitulosESP-3.0.5-windows-portable.zip.minisig",
+          "bytes": 340,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/BajarSubtitulosESP-3.0.5-windows-portable.zip.minisig"
+        },
+        {
+          "nombre": "INSTALAR-3.0.5.md",
+          "bytes": 11478,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/INSTALAR-3.0.5.md"
+        },
+        {
+          "nombre": "INSTALAR-3.0.5.md.minisig",
+          "bytes": 312,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/INSTALAR-3.0.5.md.minisig"
+        },
+        {
+          "nombre": "INSTALAR-3.0.5.txt",
+          "bytes": 12216,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/INSTALAR-3.0.5.txt"
+        },
+        {
+          "nombre": "INSTALAR-3.0.5.txt.minisig",
+          "bytes": 313,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/INSTALAR-3.0.5.txt.minisig"
+        },
+        {
+          "nombre": "SHA256SUMS.txt",
+          "bytes": 834,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/SHA256SUMS.txt"
+        },
+        {
+          "nombre": "SHA256SUMS.txt.minisig",
+          "bytes": 309,
+          "enlace": "https://github.com/dmgtools/bajar-subtitulos-esp-app/releases/download/v3.0.5/SHA256SUMS.txt.minisig"
+        }
+      ]
+    }
+  },
+  {
+    "nombre": "pdf-editable",
+    "descripcion": "Convierte tus PDF, digitales o escaneados (OCR), en PDF con el texto editable: cada línea pasa a ser un campo que se cambia con un clic. Incluye un editor para mover, copiar, borrar y dar formato a los campos. Para Windows 10 y 11, en español y catalán. Gratis, sin publicidad ni telemetría: tus PDF no salen de tu equipo.",
+    "web": null,
+    "temas": [
+      "acroform",
+      "catalan",
+      "desktop-app",
+      "fillable-pdf",
+      "ocr",
+      "offline",
+      "paddleocr",
+      "pdf",
+      "pdf-converter",
+      "pdf-editor",
+      "pdf-forms",
+      "pdfium",
+      "privacy",
+      "rust",
+      "scanned-documents",
+      "slint",
+      "spanish",
+      "windows",
+      "windows-app"
+    ],
+    "lenguaje": "Rust",
+    "licencia": "MIT",
+    "creado": "2026-12-13T10:03:17Z",
+    "icono": true,
+    "version": {
+      "etiqueta": "v2.1.0",
+      "fecha": "2026-12-24T14:43:02Z",
+      "archivos": [
+        {
+          "nombre": "pdf-editable-2.1.0-windows-x64-instalador.exe",
+          "bytes": 32249377,
+          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.0/pdf-editable-2.1.0-windows-x64-instalador.exe"
+        },
+        {
+          "nombre": "pdf-editable-2.1.0-windows-x64-instalador.exe.minisig",
+          "bytes": 340,
+          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.0/pdf-editable-2.1.0-windows-x64-instalador.exe.minisig"
+        },
+        {
+          "nombre": "pdf-editable-2.1.0-windows-x64-portable.zip",
+          "bytes": 39667985,
+          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.0/pdf-editable-2.1.0-windows-x64-portable.zip"
+        },
+        {
+          "nombre": "pdf-editable-2.1.0-windows-x64-portable.zip.minisig",
+          "bytes": 338,
+          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.0/pdf-editable-2.1.0-windows-x64-portable.zip.minisig"
+        },
+        {
+          "nombre": "SHA256SUMS.txt",
+          "bytes": 222,
+          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.0/SHA256SUMS.txt"
+        },
+        {
+          "nombre": "SHA256SUMS.txt.minisig",
+          "bytes": 309,
+          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.0/SHA256SUMS.txt.minisig"
+        }
+      ]
+    }
+  },
+  {
+    "nombre": "pdf-epub",
+    "descripcion": "Conversor PDF a EPUB (pdf->epub): Windows, Linux y Android. Sin conexión, en Rust.",
+    "web": null,
+    "temas": [
+      "android",
+      "converter",
+      "ebook",
+      "epub",
+      "linux",
+      "ocr",
+      "offline",
+      "pdf",
+      "pdf-to-epub",
+      "rust",
+      "slint",
+      "windows"
+    ],
+    "lenguaje": "Rust",
+    "licencia": "MIT",
+    "creado": "2026-12-07T11:55:29Z",
+    "icono": true,
+    "version": {
+      "etiqueta": "v1.1.2",
+      "fecha": "2026-12-25T08:30:08Z",
+      "archivos": [
+        {
+          "nombre": "INSTALAR-1.1.2.md",
+          "bytes": 6477,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/INSTALAR-1.1.2.md"
+        },
+        {
+          "nombre": "INSTALAR-1.1.2.md.minisig",
+          "bytes": 312,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/INSTALAR-1.1.2.md.minisig"
+        },
+        {
+          "nombre": "INSTALAR-1.1.2.txt",
+          "bytes": 6480,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/INSTALAR-1.1.2.txt"
+        },
+        {
+          "nombre": "INSTALAR-1.1.2.txt.minisig",
+          "bytes": 313,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/INSTALAR-1.1.2.txt.minisig"
+        },
+        {
+          "nombre": "INSTALAR-1.1.2_ca.md",
+          "bytes": 6538,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/INSTALAR-1.1.2_ca.md"
+        },
+        {
+          "nombre": "INSTALAR-1.1.2_ca.md.minisig",
+          "bytes": 315,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/INSTALAR-1.1.2_ca.md.minisig"
+        },
+        {
+          "nombre": "INSTALAR-1.1.2_ca.txt",
+          "bytes": 6541,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/INSTALAR-1.1.2_ca.txt"
+        },
+        {
+          "nombre": "INSTALAR-1.1.2_ca.txt.minisig",
+          "bytes": 316,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/INSTALAR-1.1.2_ca.txt.minisig"
+        },
+        {
+          "nombre": "INSTALAR-1.1.2_en.md",
+          "bytes": 6295,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/INSTALAR-1.1.2_en.md"
+        },
+        {
+          "nombre": "INSTALAR-1.1.2_en.md.minisig",
+          "bytes": 315,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/INSTALAR-1.1.2_en.md.minisig"
+        },
+        {
+          "nombre": "INSTALAR-1.1.2_en.txt",
+          "bytes": 6298,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/INSTALAR-1.1.2_en.txt"
+        },
+        {
+          "nombre": "INSTALAR-1.1.2_en.txt.minisig",
+          "bytes": 316,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/INSTALAR-1.1.2_en.txt.minisig"
+        },
+        {
+          "nombre": "pdf-epub-1.1.2-1.x86_64.rpm",
+          "bytes": 36897200,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub-1.1.2-1.x86_64.rpm"
+        },
+        {
+          "nombre": "pdf-epub-1.1.2-1.x86_64.rpm.minisig",
+          "bytes": 322,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub-1.1.2-1.x86_64.rpm.minisig"
+        },
+        {
+          "nombre": "pdf-epub-1.1.2-android-arm64.apk",
+          "bytes": 66124640,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub-1.1.2-android-arm64.apk"
+        },
+        {
+          "nombre": "pdf-epub-1.1.2-android-arm64.apk.minisig",
+          "bytes": 327,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub-1.1.2-android-arm64.apk.minisig"
+        },
+        {
+          "nombre": "pdf-epub-1.1.2-linux-x86_64.tar.gz",
+          "bytes": 35146120,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub-1.1.2-linux-x86_64.tar.gz"
+        },
+        {
+          "nombre": "pdf-epub-1.1.2-linux-x86_64.tar.gz.minisig",
+          "bytes": 329,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub-1.1.2-linux-x86_64.tar.gz.minisig"
+        },
+        {
+          "nombre": "pdf-epub-1.1.2-windows-x64-instalador.exe",
+          "bytes": 22101761,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub-1.1.2-windows-x64-instalador.exe"
+        },
+        {
+          "nombre": "pdf-epub-1.1.2-windows-x64-instalador.exe.minisig",
+          "bytes": 336,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub-1.1.2-windows-x64-instalador.exe.minisig"
+        },
+        {
+          "nombre": "pdf-epub-1.1.2-windows-x64-portable.zip",
+          "bytes": 27291676,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub-1.1.2-windows-x64-portable.zip"
+        },
+        {
+          "nombre": "pdf-epub-1.1.2-windows-x64-portable.zip.minisig",
+          "bytes": 334,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub-1.1.2-windows-x64-portable.zip.minisig"
+        },
+        {
+          "nombre": "pdf-epub-1.1.2-x86_64.AppImage",
+          "bytes": 33606136,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub-1.1.2-x86_64.AppImage"
+        },
+        {
+          "nombre": "pdf-epub-1.1.2-x86_64.AppImage.minisig",
+          "bytes": 325,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub-1.1.2-x86_64.AppImage.minisig"
+        },
+        {
+          "nombre": "pdf-epub_1.1.2_amd64.deb",
+          "bytes": 35731924,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub_1.1.2_amd64.deb"
+        },
+        {
+          "nombre": "pdf-epub_1.1.2_amd64.deb.minisig",
+          "bytes": 319,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/pdf-epub_1.1.2_amd64.deb.minisig"
+        },
+        {
+          "nombre": "SHA256SUMS.txt",
+          "bytes": 1215,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/SHA256SUMS.txt"
+        },
+        {
+          "nombre": "SHA256SUMS.txt.minisig",
+          "bytes": 309,
+          "enlace": "https://github.com/dmgtools/pdf-epub/releases/download/v1.1.2/SHA256SUMS.txt.minisig"
+        }
+      ]
+    }
+  },
+  {
+    "nombre": "recomendador-series",
+    "descripcion": "Cartelera: recomendador personal de cine y series con catálogo real en España (TMDB), motor local determinista y PWA.",
+    "web": "https://dmgtools.github.io/recomendador-series/",
+    "temas": [
+      "accessibility",
+      "github-pages",
+      "movies",
+      "pwa",
+      "react",
+      "recommender",
+      "spain",
+      "streaming",
+      "tailwindcss",
+      "tmdb",
+      "tv-shows",
+      "typescript",
+      "vite",
+      "wcag"
+    ],
+    "lenguaje": "TypeScript",
+    "licencia": "MIT",
+    "creado": "2026-12-26T08:41:44Z",
+    "icono": true,
+    "version": null
+  },
+  {
+    "nombre": "zarzaparrilla-ocr",
+    "descripcion": "Saca el texto de PDF, fotos y capturas a .md, .txt, .epub y .docx. Gratis y local, con Tesseract. Fácil de usar con el instalador o la versión portable de Windows, o con los paquetes de Linux (.deb, .rpm y AppImage). También se puede instalar a mano desde el código (compatible MacOS).",
+    "web": null,
+    "temas": [
+      "accessibility",
+      "appimage",
+      "claude-code",
+      "desktop-app",
+      "docx",
+      "epub",
+      "flask",
+      "image-to-text",
+      "linux",
+      "local-first",
+      "markdown",
+      "ocr",
+      "offline",
+      "pdf",
+      "pdf-to-text",
+      "privacy",
+      "python",
+      "spanish",
+      "tesseract",
+      "windows"
+    ],
+    "lenguaje": "Python",
+    "licencia": "MIT",
+    "creado": "2026-12-01T16:05:38Z",
+    "icono": true,
+    "version": {
+      "etiqueta": "v2.1.0",
+      "fecha": "2026-12-05T11:48:50Z",
+      "archivos": [
+        {
+          "nombre": "SHA256SUMS.txt",
+          "bytes": 544,
+          "enlace": "https://github.com/dmgtools/zarzaparrilla-ocr/releases/download/v2.1.0/SHA256SUMS.txt"
+        },
+        {
+          "nombre": "ZarzaparrillaOCR-2.1.0-linux-amd64.deb",
+          "bytes": 65359288,
+          "enlace": "https://github.com/dmgtools/zarzaparrilla-ocr/releases/download/v2.1.0/ZarzaparrillaOCR-2.1.0-linux-amd64.deb"
+        },
+        {
+          "nombre": "ZarzaparrillaOCR-2.1.0-linux-x86_64.AppImage",
+          "bytes": 65374712,
+          "enlace": "https://github.com/dmgtools/zarzaparrilla-ocr/releases/download/v2.1.0/ZarzaparrillaOCR-2.1.0-linux-x86_64.AppImage"
+        },
+        {
+          "nombre": "ZarzaparrillaOCR-2.1.0-linux-x86_64.rpm",
+          "bytes": 71557274,
+          "enlace": "https://github.com/dmgtools/zarzaparrilla-ocr/releases/download/v2.1.0/ZarzaparrillaOCR-2.1.0-linux-x86_64.rpm"
+        },
+        {
+          "nombre": "ZarzaparrillaOCR-2.1.0-windows-instalador.exe",
+          "bytes": 59975495,
+          "enlace": "https://github.com/dmgtools/zarzaparrilla-ocr/releases/download/v2.1.0/ZarzaparrillaOCR-2.1.0-windows-instalador.exe"
+        },
+        {
+          "nombre": "ZarzaparrillaOCR-2.1.0-windows-portable.zip",
+          "bytes": 70206930,
+          "enlace": "https://github.com/dmgtools/zarzaparrilla-ocr/releases/download/v2.1.0/ZarzaparrillaOCR-2.1.0-windows-portable.zip"
+        }
+      ]
+    }
+  }
+]

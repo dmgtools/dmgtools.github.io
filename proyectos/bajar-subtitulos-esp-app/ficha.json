@@ -1,0 +1,17 @@
+{
+  "orden": 40,
+  "nombre": "Bajar Subtítulos ESP",
+  "corto": "Bajar Subtítulos",
+  "icono": "docs/icono.svg",
+  "color": "#2a78d6",
+  "resumen": "Arrastras una serie o una película y te consigue los subtítulos en castellano, el de España.",
+  "tareas": ["Encontrar subtítulos en castellano", "Traducir subtítulos del inglés"],
+  "hechos": [
+    "Primero mira si el vídeo ya los trae dentro; si no, los busca en internet.",
+    "Lee el texto para saber si es castellano o latino: no se fía de la etiqueta.",
+    "Descarta los de otra serie, otro episodio u otra duración.",
+    "Los guarda con el nombre del vídeo, para que el reproductor los cargue solo."
+  ],
+  "internet": "Para buscar los subtítulos",
+  "probar": "Cambia de pista. Las palabras marcadas delatan de dónde es cada una."
+}

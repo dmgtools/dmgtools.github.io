@@ -1,0 +1,17 @@
+
+/* Zarzaparrilla OCR */
+.demo-zarzaparrilla-ocr .mesa{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;max-width:540px;margin:auto}
+.demo-zarzaparrilla-ocr .foto{position:relative;overflow:hidden;padding:26px 14px;background:linear-gradient(125deg,#7a4b2b,#4d2c17);border:8px solid #fff;box-shadow:0 18px 30px -10px #0009;transform:rotate(-3deg)}
+.demo-zarzaparrilla-ocr .papel{display:grid;gap:5px;padding:18px 14px;background:linear-gradient(160deg,#fdf8e8,#ddd2b2);color:#2c2620;font:600 12.5px/1.35 "Courier New",monospace;transform:rotate(5deg) skewX(-2deg);box-shadow:0 6px 12px #0006}
+.demo-zarzaparrilla-ocr .papel b{font-size:18px}
+.demo-zarzaparrilla-ocr .luz{position:absolute;inset:0 0 auto;height:26%;background:linear-gradient(transparent,#ffe9a8aa 85%,#fff);opacity:0;transform:translateY(-100%)}
+.demo-zarzaparrilla-ocr.leyendo .luz{animation:barrido 1.9s linear}
+@keyframes barrido{0%{opacity:1;transform:translateY(-100%)}100%{opacity:1;transform:translateY(390%)}}
+.demo-zarzaparrilla-ocr .pestanas{display:flex}.demo-zarzaparrilla-ocr .pestanas button{flex:1;min-height:44px;padding:0;border:0;border-radius:0;background:#1f3a93;color:#fff;font:700 15px var(--letra)}
+.demo-zarzaparrilla-ocr .pestanas [aria-pressed=true]{background:#fff;color:#1f3a93}
+.demo-zarzaparrilla-ocr .resultado{min-height:262px;padding:16px;background:#fff;color:#16181b;font:15px/1.5 var(--letra);white-space:pre-wrap;box-shadow:0 18px 30px -10px #0009}
+.demo-zarzaparrilla-ocr .resultado[data-f=md],.demo-zarzaparrilla-ocr .resultado[data-f=txt]{font:13.5px/1.6 ui-monospace,Consolas,monospace}
+.demo-zarzaparrilla-ocr .resultado[data-f=epub]{font-family:Georgia,serif;background:#fbf6ea;text-align:center}
+.demo-zarzaparrilla-ocr .resultado strong{display:block;font-size:1.4em;line-height:1.2}.demo-zarzaparrilla-ocr .resultado[data-f=docx] strong{color:#1f3a93}
+.demo-zarzaparrilla-ocr .mosaico{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.demo-zarzaparrilla-ocr .mosaico i{width:16px;height:16px;background:#ffffff80}.demo-zarzaparrilla-ocr .mosaico i.ya{background:#1f3a93}
+@media(max-width:480px){.demo-zarzaparrilla-ocr .mesa{grid-template-columns:1fr}.demo-zarzaparrilla-ocr .foto{max-width:260px;margin:auto}}

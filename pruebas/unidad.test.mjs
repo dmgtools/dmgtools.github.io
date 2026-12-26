@@ -1,0 +1,97 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { construir } from '../construir.mjs';
+import { elegirIcono, leerGitHub } from '../github.mjs';
+import { enElCarro } from '../plantilla.mjs';
+import { clasificarDescargas, colorDeEspuma, contraste, enlaceSeguro, nombreLegible } from '../proyecto.mjs';
+import { nuevo } from './ejemplos.mjs';
+
+const guardados = JSON.parse(await readFile(new URL('../datos/github.json', import.meta.url), 'utf8'));
+
+async function web(t, datos) {
+  const salida = await mkdtemp(join(tmpdir(), 'dmgtools-'));
+  t.after(() => rm(salida, { recursive: true, force: true }));
+  const proyectos = await construir({ salida, datos });
+  return { proyectos, salida, html: await readFile(join(salida, 'index.html'), 'utf8'), css: await readFile(join(salida, 'estilos.css'), 'utf8') };
+}
+
+test('un repositorio nuevo sin ficha sale solo, al final, con sus descargas', async (t) => {
+  const { proyectos, html } = await web(t, [nuevo(), ...guardados]);
+  assert.equal(proyectos.at(-1).id, 'mi-app-nueva');
+  assert.match(html, /<article class="herramienta[^>]*id="mi-app-nueva"/);
+  assert.match(html, /Mi app nueva/);
+  assert.match(html, /Versión 0\.1\.0, del 2 de marzo de 2027/);
+  assert.match(html, /a\.exe/);
+  assert.doesNotMatch(html, /SHA256SUMS\.txt"/);
+});
+
+test('un repositorio sin versiones, sin descripción y sin licencia no rompe la web', async (t) => {
+  const { html } = await web(t, [nuevo({ version: null, descripcion: '', licencia: null, lenguaje: null, temas: [] })]);
+  assert.match(html, /Publicado el 1 de marzo de 2027/);
+  assert.doesNotMatch(html, /undefined|\bnull\b|NaN/);
+  assert.doesNotMatch(html, /Todos tienen licencia MIT/);
+});
+
+test('el texto que viene de GitHub se escapa', async (t) => {
+  const { html } = await web(t, [nuevo({ descripcion: '<script>alert(1)</script>"><img src=x onerror=alert(1)>', web: 'javascript:alert(1)' })]);
+  assert.doesNotMatch(html, /<script>alert|<img src=x|javascript:/);
+});
+
+test('la política de seguridad se cumple: sin estilos ni código dentro del HTML', async (t) => {
+  const { html } = await web(t, guardados);
+  assert.match(html, /default-src 'none'/);
+  assert.doesNotMatch(html, /\sstyle=|\son[a-z]+=|<style/);
+  assert.equal(html.match(/<script/g).length, 1);
+  assert.doesNotMatch(html, /undefined|NaN|\[object/);
+});
+
+test('todos los archivos que pide la página existen', async (t) => {
+  const { html, css, salida } = await web(t, guardados);
+  const pedidos = [...html.matchAll(/(?:src|href)="(?!https:|#|\.\/)([^"]+)"/g), ...css.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
+  const hay = new Set((await readdir(salida, { recursive: true })).map((f) => f.replaceAll('\\', '/')));
+  for (const f of new Set([...pedidos, 'portada.png'])) assert.ok(hay.has(f), `falta ${f}`);
+});
+
+test('con más de nueve proyectos, los más recientes están en el carro', () => {
+  const muchos = Array.from({ length: 12 }, (_, i) => ({ id: i, creado: `2027-01-${String(i + 1).padStart(2, '0')}` }));
+  assert.deepEqual(enElCarro(muchos).map((p) => p.id), [3, 4, 5, 6, 7, 8, 9, 10, 11]);
+});
+
+test('las descargas se clasifican por sistema', () => {
+  const d = clasificarDescargas(nuevo().version.archivos);
+  assert.deepEqual(d.map((x) => [x.sistema, x.archivos.map((a) => a.nombre)]), [['Windows', ['Instalador', 'Portable']], ['Linux', ['.deb']]]);
+});
+
+test('icono, nombre, enlaces y color', () => {
+  assert.equal(elegirIcono(['docs/captura.svg', 'assets/icon-small.svg', 'assets/icon.svg']), 'assets/icon.svg');
+  assert.equal(elegirIcono(['README.md', 'docs/captura.svg']), null);
+  assert.equal(nombreLegible('mi-app_nueva'), 'Mi app nueva');
+  assert.equal(enlaceSeguro('http://ejemplo.es'), null);
+  for (const c of ['#000000', '#8d1023', '#1e3a99', '#f2b41f']) assert.ok(contraste(colorDeEspuma(c), '#16181b') >= 6, c);
+});
+
+test('si GitHub falla o no devuelve nada, no se toca lo que hay', async (t) => {
+  const carpeta = await mkdtemp(join(tmpdir(), 'dmgtools-'));
+  t.after(() => rm(carpeta, { recursive: true, force: true }));
+  t.mock.method(globalThis, 'fetch', async () => new Response('[]', { status: 200 }));
+  await assert.rejects(leerGitHub(carpeta), /ningún proyecto/);
+  globalThis.fetch.mock.mockImplementation(async () => new Response('', { status: 503 }));
+  await assert.rejects(leerGitHub(carpeta), /503/);
+  assert.deepEqual(await readdir(carpeta), []);
+});
+
+test('no se listan forks, archivados, ocultos ni los repositorios de la propia web', async (t) => {
+  const carpeta = await mkdtemp(join(tmpdir(), 'dmgtools-'));
+  t.after(() => rm(carpeta, { recursive: true, force: true }));
+  const base = { private: false, fork: false, archived: false, topics: [], description: 'x', created_at: '2027-01-01T00:00:00Z' };
+  const lista = [
+    { ...base, name: 'visible' }, { ...base, name: '.github' }, { ...base, name: 'dmgtools.github.io' }, { ...base, name: 'copia', fork: true },
+    { ...base, name: 'viejo', archived: true }, { ...base, name: 'secreto', private: true }, { ...base, name: 'escondido', topics: ['no-mostrar'] },
+  ];
+  t.mock.method(globalThis, 'fetch', async (url) => (url.includes('/orgs/') ? Response.json(lista) : new Response('', { status: 404 })));
+  await leerGitHub(carpeta);
+  assert.deepEqual(JSON.parse(await readFile(join(carpeta, 'github.json'), 'utf8')).map((r) => r.nombre), ['visible']);
+});

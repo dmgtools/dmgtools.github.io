@@ -1,0 +1,16 @@
+{
+  "orden": 10,
+  "nombre": "PDF Editable",
+  "icono": "ui/icono/pdf-editable.svg",
+  "color": "#6d64f0",
+  "resumen": "Crea una copia de tu PDF con el texto editable, para cambiarlo con un clic. También con los escaneados.",
+  "tareas": ["Cambiar el texto de un PDF", "Corregir un PDF escaneado"],
+  "hechos": [
+    "Cada línea se convierte en un campo: se cambia, se mueve, se copia o se borra.",
+    "Conserva la letra del original siempre que puede.",
+    "Convierte varios PDF o una carpeta entera. El original no se toca.",
+    "Lee documentos en español y en catalán."
+  ],
+  "internet": "Solo para buscar versiones nuevas",
+  "probar": "Pulsa cualquier línea del recibo y cámbiala."
+}

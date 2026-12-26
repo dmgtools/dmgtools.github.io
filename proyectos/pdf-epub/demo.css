@@ -1,0 +1,13 @@
+
+/* Conversor PDF a EPUB */
+.demo-pdf-epub{--z:1}
+.demo-pdf-epub .lectores{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:470px;margin:auto}
+.demo-pdf-epub figure{margin:0}.demo-pdf-epub figcaption{margin-top:10px;text-align:center;font-weight:700;color:var(--sobre)}
+.demo-pdf-epub .pantalla{height:330px;border:10px solid #16181b;border-bottom-width:26px;border-radius:16px;background:#fbfaf6;color:#16181b;overflow:hidden;box-shadow:0 18px 30px -10px #0009}
+.demo-pdf-epub p{margin:0}
+.demo-pdf-epub .folio{width:100%;height:100%;padding:10px 8px;font:8.6px/1.55 Georgia,serif;white-space:nowrap;transform-origin:0 0;transform:scale(var(--z))}
+.demo-pdf-epub .cab,.demo-pdf-epub .pie{font-style:italic;text-align:center;margin-bottom:10px}.demo-pdf-epub .pie{margin:12px 0 0;font-style:normal}
+.demo-pdf-epub .texto{height:100%;overflow:auto;padding:12px;font:calc(9.5px * var(--z))/1.5 Georgia,serif;hyphens:auto}
+.demo-pdf-epub .cap{font-weight:700;font-size:1.25em;margin-bottom:.6em}
+.demo-pdf-epub input{flex:1;min-width:150px;accent-color:#16181b;height:44px}
+@media(max-width:480px){.demo-pdf-epub .lectores{gap:10px}.demo-pdf-epub .pantalla{border-width:7px;border-bottom-width:20px;height:290px}.demo-pdf-epub .folio{font-size:6.8px;padding:8px 5px}}
