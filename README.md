@@ -10,27 +10,42 @@
 > responsabilidad es solo tuya: en la medida en que lo permita la ley, el autor no responde de los daños, las pérdidas
 > de datos ni otros problemas que pueda causar.
 
-La web de [dmgtools](https://github.com/dmgtools) presenta sus programas: qué hace cada uno, dónde funciona, sus descargas y
-un enlace a su código. Tiene **cuatro diseños** ya hechos y se publica uno: la opción activa.
+La web de [dmgtools](https://github.com/dmgtools) presenta sus programas: qué hace cada uno, una demostración para probarlo, dónde
+funciona, sus descargas y un enlace a su código. Tiene **ocho diseños** ya hechos y se publica uno: ahora, **7. Las láminas**, con los
+textos 4 y en modo oscuro.
+
+[![La web de dmgtools: un tablero oscuro con seis recuadros de color, uno por proyecto](opciones/7-laminas/portada.png)](https://dmgtools.github.io)
 
 **👉 Visítala en [dmgtools.github.io](https://dmgtools.github.io)**
 
-## 🎨 Las cuatro opciones
+## 🎨 Las ocho opciones
 
 | | |
 |---|---|
 | [![Un robot metálico sobre un carro de herramientas rojo con un cajón abierto](opciones/1-carro/portada.png)](opciones/1-carro)<br>**1. El carro.** Un carro de herramientas en 3D. Al bajar se abren los cajones, cada uno con su demostración. | [![La frase «Tengo un PDF y quiero cambiarle el texto» sobre fondo rosa](opciones/2-frase/portada.png)](opciones/2-frase)<br>**2. La frase.** Se completa «Tengo … y quiero …». La página toma un color por proyecto y compara el antes y el después. |
 | [![Una calle ilustrada con una tienda por proyecto y un robot que pasea](opciones/3-calle/portada.png)](opciones/3-calle)<br>**3. La calle.** Cada proyecto es una tienda. Se entra a probarlo, de día o de noche según el modo del sistema. | [![Un robot despiezado, con una pieza numerada por proyecto](opciones/4-manual/portada.png)](opciones/4-manual)<br>**4. El manual.** Un robot despiezado, un índice con filtros y buscador, fichas con pasos dibujados y tabla de compatibilidad. |
 
-Cada opción trae también sus textos: **1** Directos, **2** Conversados, **3** De barrio y **4** Precisos. Cualquier diseño
-funciona con cualquier juego de textos, así que hay 16 combinaciones.
+### Diseños de estudio
+
+Más sobrios. Empiezan directamente por el índice de proyectos, sin buscador ni textos de entrada, y todos llevan las demostraciones.
+La cabeza del robot va en la barra de arriba, sigue el puntero y abre la boca al ponerlo encima; la barra se esconde al bajar y vuelve al subir.
+
+| | |
+|---|---|
+| [![Un índice de proyectos sobre verde pino y, al lado, el recibo editable de PDF Editable](opciones/5-catalogo/portada.png)](opciones/5-catalogo)<br>**5. El catálogo.** El índice se queda fijo a la izquierda y señala el proyecto que se está viendo. | [![Los nombres de los seis proyectos en letra muy grande sobre granate](opciones/6-indice/portada.png)](opciones/6-indice)<br>**6. El índice.** Los nombres llenan la pantalla y cada uno se despliega en su sitio. |
+| [![Seis recuadros de color, cada uno con el dibujo de lo que hace un proyecto](opciones/7-laminas/portada.png)](opciones/7-laminas)<br>**7. Las láminas.** Un tablero de dibujos y, debajo, una lámina a todo el ancho por proyecto, del mismo tono. | [![Un panel gris con un selector de seis proyectos y una pantalla en el centro](opciones/8-laboratorio/portada.png)](opciones/8-laboratorio)<br>**8. El laboratorio.** Un selector cambia el proyecto del banco de pruebas: descripción, demostración y descargas a la vez. |
+
+### Textos
+
+Los cuatro primeros traen sus textos: **1** Directos, **2** Conversados, **3** De barrio y **4** Precisos. Los de estudio no tienen
+propios; en el probador salen con los 4. Cualquier diseño funciona con cualquier juego de textos, así que hay 32 combinaciones.
 
 ## 🔀 Cambiar la opción activa
 
-La decide [`activa.json`](activa.json). Los dos números van del 1 al 4, sin comillas:
+La decide [`activa.json`](activa.json). `diseno` va del 1 al 8 y `textos`, del 1 al 4, sin comillas:
 
 ```json
-{ "diseno": 1, "textos": 4, "modo": "oscuro" }
+{ "diseno": 7, "textos": 4, "modo": "oscuro" }
 ```
 
 `modo` es opcional. Con `"oscuro"` o `"claro"`, la web entra siempre en ese modo y lleva un botón para cambiarlo. Sin él, sigue el
@@ -47,7 +62,7 @@ La web se publica sola si las pruebas van bien y [la publicación está activada
 **En local:** cambia el archivo, ejecuta `npm run construir` y `npm run ver` para comprobarlo, y sube el cambio a `main`.
 
 Al compartir la web sale la `portada.png` del diseño activo. Es una imagen fija: si cambias los textos, hay que rehacerla. La de la
-opción 1 lleva los textos 4; las demás, los suyos.
+opción 1 lleva los textos 4; las 2, 3 y 4, los suyos; las de estudio, los 4 en modo oscuro.
 
 ### Compararlas antes de decidir
 
@@ -90,6 +105,7 @@ sirve de ejemplo. Todos los campos se pueden omitir.
 | `internet` | Para qué usa internet; sale junto a los sistemas |
 | `sinInternet` | `true` si hace su trabajo sin conexión; lo usa el filtro «Sin internet» de la opción 4 |
 | `para` | Dónde funciona, si no basta con lo que indican las descargas |
+| `notas` | Aclaración para un sistema en la tabla, como `{ "Android": "PWA" }`; sale en los diseños 5 a 8 |
 | `navegador` | `true` si funciona en el navegador y su web no está en `github.io` |
 | `instalar` | Orden de instalación, con botón para copiarla |
 | `probar` | Indicación que acompaña a la demostración |
@@ -107,28 +123,29 @@ su `textos.json`. Si a un proyecto le faltan, se usan los de su ficha y, si no t
 
 ### Demostración
 
-La usan las opciones 1 y 3. Va en la misma carpeta: `demo.html` y, si hacen falta, `demo.css` y `demo.js`. Sus normas:
+La usan las opciones 1, 3 y las de estudio (5 a 8). Va en la misma carpeta: `demo.html` y, si hacen falta, `demo.css` y `demo.js`. Sus normas:
 
 - Todo el CSS cuelga de `.demo-<repositorio>`, la clase del recuadro que la contiene.
 - Nada de atributos `style=` ni código dentro del HTML: la política de seguridad los bloquea.
 - Si hay animación, `dmg.sinMovimiento()` indica si el visitante prefiere no verla.
 - `dmg.alAbrir('<repositorio>', accion)` ejecuta algo al abrir el cajón (opción 1, una sola vez) o al entrar en la tienda
-  (opción 3, cada vez).
+  (opción 3, cada vez). En las de estudio, la primera vez que se ve.
 - Los ejemplos son inventados, y no se guarda ni se envía nada.
 
-## ➕ Añadir una quinta opción
+## ➕ Añadir otra opción
 
-Crea `opciones/5-<nombre>/`. El número de la carpeta es el que se pone en `activa.json`.
+Crea `opciones/9-<nombre>/`. El número de la carpeta es el que se pone en `activa.json`.
 
 | Archivo | Qué lleva |
 |---|---|
 | `plantilla.mjs` | Exporta `nombre`, `pagina(proyectos, textos)` y `estilosDeProyectos(proyectos)` |
 | `estilos.css`, `web.js` | El aspecto y el comportamiento |
-| `textos.json` | Sus textos, con las mismas claves que las demás, y `fichas` con un texto por proyecto |
+| `textos.json` | Opcional. Sus textos, con las mismas claves que los demás, y `fichas` con un texto por proyecto. Sin él se usan los 4 |
 | `portada.png` | Imagen de 1280 × 640, que también sale al compartir la web |
 | `fuentes/` | Las letras en `.woff2`, con su licencia |
 
 - `plantilla.mjs` también puede exportar `usaBase = true`, para partir de `comun/base.css`, y `usaDemos = true`, para incluir
+  las demostraciones. Con `usaEstudio = true` se añaden `comun/estudio.css` y `comun/estudio.js`: la barra con el robot y el banco de
   las demostraciones.
 - Las frases propias de un diseño, como las que hablan de cajones o tiendas, van en su plantilla, no en `textos.json`. Así
   cualquier combinación se lee bien.
@@ -154,8 +171,8 @@ Después de cambiar el `icono` de una ficha hace falta `npm run actualizar`. Par
 ```bash
 npm ci                          # Instala las dependencias de desarrollo
 npx playwright install chromium # Solo la primera vez
-npm test                        # Generador: datos, descargas, seguridad y las 16 combinaciones
-npm run test:web                # Los cuatro diseños: accesibilidad, buscadores y demostraciones
+npm test                        # Generador: datos, descargas, seguridad y las 32 combinaciones
+npm run test:web                # Los ocho diseños: accesibilidad, buscadores y demostraciones
 ```
 
 > 💡 **Consejo**
@@ -197,3 +214,7 @@ El código tiene licencia [MIT](LICENSE). Las letras, SIL Open Font License 1.1:
 | 3. La calle | [Bungee](https://github.com/djrrb/Bungee) | [OFL-bungee.txt](opciones/3-calle/fuentes/OFL-bungee.txt) |
 | 3. La calle | [Overpass](https://github.com/RedHatOfficial/Overpass) | [OFL-overpass.txt](opciones/3-calle/fuentes/OFL-overpass.txt) |
 | 4. El manual | [B612](https://github.com/polarsys/b612) | [OFL-b612.txt](opciones/4-manual/fuentes/OFL-b612.txt) |
+| 5. El catálogo | [Instrument Sans](https://github.com/Instrument/instrument-sans) | [OFL.txt](opciones/5-catalogo/fuentes/OFL.txt) |
+| 6. El índice | [Literata](https://github.com/googlefonts/literata) | [OFL.txt](opciones/6-indice/fuentes/OFL.txt) |
+| 7. Las láminas | [Mona Sans](https://github.com/github/mona-sans) | [OFL.txt](opciones/7-laminas/fuentes/OFL.txt) |
+| 8. El laboratorio | [Barlow](https://github.com/jpt/barlow) | [OFL.txt](opciones/8-laboratorio/fuentes/OFL.txt) |

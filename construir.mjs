@@ -16,11 +16,14 @@ const OPCIONES = join(RAIZ, 'opciones');
 const leerSiExiste = async (ruta) => (existsSync(ruta) ? readFile(ruta, 'utf8') : '');
 const leerJson = async (ruta) => JSON.parse(await readFile(ruta, 'utf8'));
 
-/** [{ numero: 1, nombre: 'carro', carpeta, textos }, …] */
+/** Los textos de los diseños que no traen los suyos (5 a 8). */
+export const TEXTOS_POR_DEFECTO = 4;
+
+/** [{ numero: 1, nombre: 'carro', carpeta, textos }, …]. Sin textos.json, textos es null. */
 export async function opciones() {
   const carpetas = (await readdir(OPCIONES)).filter((c) => /^\d+-/.test(c)).sort((a, b) => parseInt(a) - parseInt(b));
   return Promise.all(
-    carpetas.map(async (c) => ({ numero: parseInt(c), nombre: c.replace(/^\d+-/, ''), carpeta: join(OPCIONES, c), textos: await leerJson(join(OPCIONES, c, 'textos.json')) })),
+    carpetas.map(async (c) => ({ numero: parseInt(c), nombre: c.replace(/^\d+-/, ''), carpeta: join(OPCIONES, c), textos: JSON.parse((await leerSiExiste(join(OPCIONES, c, 'textos.json'))) || 'null') })),
   );
 }
 
@@ -39,6 +42,9 @@ async function leerProyectos(datos, textos) {
 
 const MODOS = { claro: 'light', oscuro: 'dark' };
 
+/** El juego de textos con el que se enseña un diseño. */
+export const textosDe = (opcion) => (opcion.textos ? opcion.numero : TEXTOS_POR_DEFECTO);
+
 const elegir = (todas, numero, que) => {
   const opcion = todas.find((o) => o.numero === numero);
   if (!opcion) throw new Error(`activa.json pide ${que} ${numero}, y solo hay: ${todas.map((o) => o.numero).join(', ')}`);
@@ -50,17 +56,18 @@ export async function construir({ github = false, salida = join(RAIZ, 'publico')
   const { diseno, textos, modo, paginas } = activa ?? (await leerJson(join(RAIZ, 'activa.json')));
   if (modo !== undefined && !Object.hasOwn(MODOS, modo)) throw new Error(`activa.json pide el modo «${modo}», y solo hay: ${Object.keys(MODOS).join(', ')}`);
   const todas = await opciones();
+  const conTextos = todas.filter((o) => o.textos);
   const opcion = elegir(todas, diseno, 'el diseño');
   const plantilla = await import(pathToFileURL(join(opcion.carpeta, 'plantilla.mjs')));
-  const proyectos = await leerProyectos(datos, elegir(todas, textos, 'los textos').textos);
+  const proyectos = await leerProyectos(datos, elegir(conTextos, textos, 'los textos').textos);
 
   await rm(salida, { recursive: true, force: true });
   await mkdir(salida, { recursive: true });
   for (const [de, a] of [[join(opcion.carpeta, 'fuentes'), 'fuentes'], [join(opcion.carpeta, 'portada.png'), 'portada.png'], [join(RAIZ, 'comun', 'icono.svg'), 'icono.svg'], [join(DATOS, 'iconos'), 'iconos']])
     if (existsSync(de)) await cp(de, join(salida, a), { recursive: true });
 
-  let css = (plantilla.usaBase ? await readFile(join(RAIZ, 'comun', 'base.css'), 'utf8') : '') + (await readFile(join(opcion.carpeta, 'estilos.css'), 'utf8'));
-  let js = (await readFile(join(RAIZ, 'comun', 'base.js'), 'utf8')) + (await readFile(join(opcion.carpeta, 'web.js'), 'utf8'));
+  let css = (plantilla.usaBase ? await readFile(join(RAIZ, 'comun', 'base.css'), 'utf8') : '') + (plantilla.usaEstudio ? await readFile(join(RAIZ, 'comun', 'estudio.css'), 'utf8') : '') + (await readFile(join(opcion.carpeta, 'estilos.css'), 'utf8'));
+  let js = (await readFile(join(RAIZ, 'comun', 'base.js'), 'utf8')) + (plantilla.usaEstudio ? await readFile(join(RAIZ, 'comun', 'estudio.js'), 'utf8') : '') + (await readFile(join(opcion.carpeta, 'web.js'), 'utf8'));
   // El CSS y el JavaScript de cada demostración, si la opción las usa
   if (plantilla.usaDemos)
     for (const p of proyectos) {
@@ -76,9 +83,9 @@ export async function construir({ github = false, salida = join(RAIZ, 'publico')
   // El probador elige entre claro y oscuro sin tocar el sistema
   if (paginas) js += await readFile(join(RAIZ, 'comun', 'probador-marco.js'), 'utf8');
   await writeFile(join(salida, 'web.js'), js);
-  await writeFile(join(salida, 'index.html'), plantilla.pagina(proyectos, elegir(todas, textos, 'los textos').textos));
+  await writeFile(join(salida, 'index.html'), plantilla.pagina(proyectos, elegir(conTextos, textos, 'los textos').textos));
   // Para el probador: el mismo diseño con los textos de cada opción
-  for (const t of paginas ?? []) await writeFile(join(salida, `textos-${t}.html`), plantilla.pagina(await leerProyectos(datos, elegir(todas, t, 'los textos').textos), elegir(todas, t, 'los textos').textos));
+  for (const t of paginas ?? []) await writeFile(join(salida, `textos-${t}.html`), plantilla.pagina(await leerProyectos(datos, elegir(conTextos, t, 'los textos').textos), elegir(conTextos, t, 'los textos').textos));
   await writeFile(join(salida, '.nojekyll'), '');
   return proyectos;
 }
@@ -89,7 +96,7 @@ export async function construirProbador(salida = join(RAIZ, 'probador')) {
   for (const o of todas) o.diseno = (await import(pathToFileURL(join(o.carpeta, 'plantilla.mjs')))).nombre;
   await rm(salida, { recursive: true, force: true });
   await mkdir(salida, { recursive: true });
-  for (const o of todas) await construir({ salida: join(salida, String(o.numero)), activa: { diseno: o.numero, textos: o.numero, paginas: todas.map((t) => t.numero) } });
+  for (const o of todas) await construir({ salida: join(salida, String(o.numero)), activa: { diseno: o.numero, textos: textosDe(o), paginas: todas.filter((t) => t.textos).map((t) => t.numero) } });
   // Y la web tal como se publica, para probarla
   await construir({ salida: join(salida, 'activa') });
   await writeFile(join(salida, 'index.html'), pagina(todas, await leerJson(join(RAIZ, 'activa.json'))));

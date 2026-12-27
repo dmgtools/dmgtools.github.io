@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { construir, opciones } from '../construir.mjs';
+import { construir, opciones, textosDe } from '../construir.mjs';
 import { elegirIcono, leerGitHub } from '../github.mjs';
 import { enElCarro } from '../opciones/1-carro/plantilla.mjs';
 import { clasificarDescargas, colorDeEspuma, contraste, enlaceSeguro, nombreLegible } from '../proyecto.mjs';
@@ -18,9 +18,11 @@ async function web(t, activa, datos = guardados) {
   return { proyectos, salida, html: await readFile(join(salida, 'index.html'), 'utf8'), css: await readFile(join(salida, 'estilos.css'), 'utf8') };
 }
 const todas = await opciones();
+const conTextos = todas.filter((o) => o.textos);
 
-for (const { numero: diseno, nombre } of todas) {
-  const activa = { diseno, textos: diseno };
+for (const opcion of todas) {
+  const { numero: diseno, nombre } = opcion;
+  const activa = { diseno, textos: textosDe(opcion) };
 
   test(`${nombre}: un repositorio nuevo sin ficha sale solo, al final, con sus descargas`, async (t) => {
     const { proyectos, html } = await web(t, activa, [nuevo(), ...guardados]);
@@ -46,7 +48,7 @@ for (const { numero: diseno, nombre } of todas) {
   });
 
   test(`${nombre}: con los textos de cualquier opción, cumple la política de seguridad y no le falta nada`, async (t) => {
-    for (const { numero: textos } of todas) {
+    for (const { numero: textos } of conTextos) {
       const { html, css, salida } = await web(t, { diseno, textos });
       assert.match(html, /default-src 'none'/);
       assert.doesNotMatch(html, /\sstyle=|\son[a-z]+=|<style/);
@@ -63,23 +65,45 @@ for (const { numero: diseno, nombre } of todas) {
 
 test('todos los textos tienen las mismas piezas, para poder combinarlos', async () => {
   const piezas = ({ fichas, ...o }) => JSON.stringify(Object.keys(o).sort()) + o.comun.bloques.length;
-  for (const { textos } of todas) assert.equal(piezas(textos), piezas(todas[0].textos));
+  for (const { textos } of conTextos) assert.equal(piezas(textos), piezas(conTextos[0].textos));
   const conFicha = (await readdir(new URL('../proyectos/', import.meta.url))).sort();
-  for (const { textos } of todas.slice(1)) assert.deepEqual(Object.keys(textos.fichas).sort(), conFicha);
+  for (const { textos } of conTextos.slice(1)) assert.deepEqual(Object.keys(textos.fichas).sort(), conFicha);
 });
 
 test('activa.json pide una opción que existe', async () => {
   const { diseno, textos } = JSON.parse(await readFile(new URL('../activa.json', import.meta.url), 'utf8'));
-  for (const n of [diseno, textos]) assert.ok(todas.some((o) => o.numero === n), String(n));
+  assert.ok(todas.some((o) => o.numero === diseno), String(diseno));
+  assert.ok(conTextos.some((o) => o.numero === textos), String(textos));
 });
 
 test('el modo de entrada se aplica en los diseños que tienen modo oscuro, y uno desconocido se rechaza', async (t) => {
-  for (const { numero: diseno } of todas) {
-    const { css } = await web(t, { diseno, textos: diseno, modo: 'oscuro' });
+  for (const opcion of todas) {
+    const { numero: diseno } = opcion;
+    const textos = textosDe(opcion);
+    const { css } = await web(t, { diseno, textos, modo: 'oscuro' });
     assert.equal(css.includes(':root{color-scheme:dark}'), diseno !== 2);
-    assert.doesNotMatch((await web(t, { diseno, textos: diseno })).css, /cambiar-modo\{min/);
+    assert.doesNotMatch((await web(t, { diseno, textos })).css, /cambiar-modo\{min/);
   }
   await assert.rejects(web(t, { diseno: 1, textos: 1, modo: 'gris' }), /gris/);
+});
+
+test('los diseños de estudio empiezan por el índice: sin buscador ni textos de entrada', async (t) => {
+  const { titular, lema, buscar } = todas.find((o) => o.numero === 4).textos;
+  for (const diseno of [5, 6, 7, 8]) {
+    const { html } = await web(t, { diseno, textos: 4 });
+    assert.doesNotMatch(html, /type="search"|class="cajon/);
+    for (const texto of [titular, lema, buscar]) assert.ok(!html.includes(texto), texto);
+    assert.match(html, /class="robot"/);
+    assert.match(html, /<title>dmgtools<\/title>/);
+  }
+});
+
+test('Cartelera sale para Android en todos los diseños, y los de estudio dicen que es una PWA', async (t) => {
+  for (const opcion of todas) {
+    const { proyectos, html } = await web(t, { diseno: opcion.numero, textos: textosDe(opcion) });
+    assert.deepEqual(proyectos.find((p) => p.id === 'recomendador-series').para, ['Android', 'Navegador']);
+    if (opcion.numero >= 5) assert.match(html, /data-l="Android">.{0,200}<small>PWA<\/small>/);
+  }
 });
 
 test('con más de nueve proyectos, los más recientes están en el carro', () => {

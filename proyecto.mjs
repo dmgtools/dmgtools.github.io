@@ -99,6 +99,7 @@ export function prepararProyecto(repo, ficha = {}, demo = '', textos = {}) {
     version: repo.version && { numero: repo.version.etiqueta.replace(/^v/, ''), fecha: repo.version.fecha },
     descargas,
     para,
+    notas: ficha.notas ?? {},
     web,
     enNavegador,
     demo,

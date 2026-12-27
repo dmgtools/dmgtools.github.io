@@ -1,0 +1,49 @@
+
+/* Opción 7: las láminas. Ocho tonos hondos de la misma luz; la página no tiene más color que el del proyecto que se mira */
+@font-face{font-family:"Mona Sans";src:url(fuentes/mona-sans.woff2) format("woff2");font-weight:300 800;font-stretch:75% 125%;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --letra:"Mona Sans",system-ui,sans-serif;
+  --fondo:light-dark(#fff,#15171c);--texto:light-dark(#1a1c24,#f1f2f6);--suave:light-dark(#4d515e,#b9bdca);--linea:light-dark(#cdd0d8,#434753);--borde:light-dark(#8d92a0,#6d7280);
+  --foco:light-dark(#3d3b8b,#ffc21a);--lado:clamp(18px,3.4vw,54px);--radio:4px;
+}
+.barra{padding:0 var(--lado);background:var(--fondo)}
+.marca{font-stretch:108%;font-weight:650}
+.tablero{--foco:#fff;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(max(210px,calc((100svh - var(--alto))/2)),auto);color:#fff}
+.tablero a{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(16px,2vw,32px) 0 0 clamp(16px,2.2vw,36px);background:var(--tono);overflow:hidden;text-decoration:none}
+.tablero a>span:first-child{padding-right:16px}
+.tablero a:hover strong{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}
+.tablero a:focus-visible{outline-offset:-8px}
+.dibujo{flex:1 1 0;min-height:110px;width:auto;margin-left:auto;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+svg.dibujo{width:100%}
+:is(img,.letra).dibujo{flex:none;width:120px;height:120px;margin:0 24px 24px auto;font-size:60px}
+.con-movimiento .tablero a:hover .dibujo{transform:translateY(-8px)}
+.dibujo .a{fill:#fff}.dibujo .b{fill:#fff;fill-opacity:.42}.dibujo .v{fill:#fff;fill-opacity:.17}.dibujo .t{fill:var(--tono)}.dibujo .t2{fill:var(--tono);fill-opacity:.32}
+.dibujo .trazo,.dibujo .borde{fill:none;stroke:#fff;stroke-width:3}.dibujo .gordo{stroke-width:7}
+.tablero strong{display:block;font-size:clamp(20px,2.7vw,42px);font-weight:560;line-height:1.06;letter-spacing:-.025em;overflow-wrap:anywhere;text-wrap:balance}
+.tablero small{display:block;margin-top:10px;font-size:clamp(15px,1.15vw,18px);line-height:1.35}
+
+.lamina{--fondo:light-dark(var(--claro),var(--hondo));--texto:light-dark(var(--hondo),#fff);--suave:light-dark(color-mix(in srgb,var(--hondo) 84%,var(--claro)),color-mix(in srgb,#fff 82%,var(--tono)));--borde:light-dark(color-mix(in srgb,var(--tono) 55%,var(--claro)),color-mix(in srgb,#fff 45%,var(--tono)));--foco:light-dark(var(--tono),#fff);background:var(--fondo);color:var(--texto)}
+main .lamina{scroll-margin-top:0}
+.campo{--foco:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);min-height:min(76svh,720px);background:var(--tono);color:#fff}
+.que{align-self:center;padding:clamp(36px,5vw,72px) 0 clamp(36px,5vw,72px) var(--lado)}
+.que :is(img,.letra){width:72px;height:72px}
+h2{font-size:clamp(34px,4.5vw,72px);font-weight:560;line-height:1;letter-spacing:-.035em;overflow-wrap:anywhere}
+.que h2{margin-top:28px}
+.resumen{margin-top:22px;max-width:34ch;font-size:clamp(18px,1.55vw,23px);line-height:1.42}
+.banco{--banco:var(--tono);--sobre:#fff;padding-inline:clamp(18px,4.4vw,72px)}
+.franja{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:0;padding:clamp(32px,4vw,56px) 0 clamp(36px,4.4vw,64px)}
+.franja .hechos{padding:0 clamp(20px,3vw,48px) 0 calc(var(--lado) + 1.1em)}
+.franja .obtener{padding:0 var(--lado) 0 clamp(18px,4.4vw,72px)}
+.sistemas,.comun{padding:clamp(64px,10vh,112px) var(--lado) 0}
+.sistemas h2,.comun h2{margin-bottom:34px;font-size:clamp(32px,3.7vw,58px)}
+.comun{padding-bottom:clamp(64px,10vh,112px)}
+.comun h3{margin-bottom:10px;font-size:21px;font-weight:620;line-height:1.25}
+footer{padding:40px var(--lado) 48px;background:#23252e;color:#d6d9e2;--foco:#fff}footer strong{color:#fff}
+@media(max-width:1000px){
+  .campo,.franja{grid-template-columns:minmax(0,1fr)}.campo{min-height:0}
+  .que{padding:36px var(--lado) 0}.que :is(img,.letra){width:56px;height:56px}.que h2{margin-top:20px}
+  .banco{padding-inline:var(--lado)}
+  .franja{gap:28px}.franja .hechos{padding-right:var(--lado)}.franja .obtener{padding-left:var(--lado)}
+}
+@media(max-width:700px){.tablero{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(calc((100svh - var(--alto))/3),auto)}.tablero a{padding:16px 0 0 16px}}

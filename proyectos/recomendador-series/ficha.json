@@ -11,6 +11,8 @@
     "Funciona al momento. Con una clave gratuita de TMDB consulta el catálogo real de España.",
     "Tu perfil se queda en tu navegador. Se puede instalar en el móvil."
   ],
+  "para": ["Android", "Navegador"],
+  "notas": { "Android": "PWA" },
   "internet": "Para abrirla y consultar el catálogo",
   "probar": "Di qué te apetece y mira qué sale."
 }

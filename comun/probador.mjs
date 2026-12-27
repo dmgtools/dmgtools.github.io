@@ -18,7 +18,7 @@ export const pagina = (opciones, activa) => `<!DOCTYPE html>
 <body>
 <header><h1>Probador</h1>
 ${grupo('Diseño', 'diseno', opciones.map((o) => [o.numero, `${o.numero}. ${o.diseno}`]))}
-${grupo('Textos', 'textos', opciones.map((o) => [o.numero, `${o.numero}. ${o.textos.nombre}`]))}
+${grupo('Textos', 'textos', opciones.filter((o) => o.textos).map((o) => [o.numero, `${o.numero}. ${o.textos.nombre}`]))}
 ${grupo('Pantalla', 'pantalla', [['ancha', 'Ordenador'], ['movil', 'Móvil']])}
 ${grupo('Modo', 'modo', [['light', 'Claro'], ['dark', 'Oscuro']])}
 <p>Estás viendo <strong id="resumen" role="status"></strong></p></header>
