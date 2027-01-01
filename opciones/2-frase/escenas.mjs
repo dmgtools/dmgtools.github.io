@@ -5,7 +5,6 @@ const papel = (contenido) => `<div class="papel">${contenido}</div>`;
 const quijote = 'En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor.';
 const movil = (clase, contenido) => `<div class="movil"><div class="${clase}">${contenido}</div></div>`;
 const cine = (frase, idioma) => `<div class="tele"><i class="luna"></i><i class="monte"></i><p lang="${idioma}">${frase}</p></div>`;
-const carpeta = (estado) => `<div class="carpeta"><p class="pedido">«Baja los subtítulos de esta carpeta»</p>${['Serie, episodio 1', 'Serie, episodio 2', 'Serie, episodio 3', 'Película'].map((n) => `<p><span>${n}</span><b class="${estado}">${estado === 'si' ? 'En castellano' : 'Sin subtítulos'}</b></p>`).join('')}</div>`;
 const carteles = (elegido) => `<div class="carteles${elegido ? ' elegido' : ''}">${'<i></i>'.repeat(21)}${elegido ? '<div class="uno"><b>La llegada</b><span>116 minutos, para pensar</span></div>' : '<p>¿Qué vemos?</p>'}</div>`;
 
 export const escenas = {
@@ -28,11 +27,6 @@ export const escenas = {
     frases: [['una película en inglés', 'subtítulos en castellano'], ['unos subtítulos en inglés', 'traducirlos']],
     antes: cine('Hey, where did you leave the car keys?', 'en'),
     despues: cine('Oye, ¿dónde has dejado las llaves del coche?', 'es'),
-  },
-  'bajar-subtitulos-esp': {
-    frases: [['una carpeta de series', 'que mi agente los subtitule']],
-    antes: carpeta('no'),
-    despues: carpeta('si'),
   },
   'recomendador-series': {
     frases: [['una hora libre', 'que alguien elija qué ver']],

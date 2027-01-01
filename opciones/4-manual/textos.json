@@ -42,11 +42,6 @@
       "tareas": ["Descargar subtítulos en castellano", "Traducir subtítulos del inglés"],
       "hechos": ["Comprueba primero las pistas incluidas en el vídeo. Después busca en internet.", "Distingue castellano y español latino por el contenido, no por la etiqueta.", "Descarta los subtítulos de otra serie, otro episodio u otra duración.", "Guarda el subtítulo con el nombre del vídeo, para que el reproductor lo cargue."]
     },
-    "bajar-subtitulos-esp": {
-      "resumen": "Skill para agentes de programación. Busca subtítulos en castellano con el mismo criterio que la app.",
-      "tareas": ["Descargar subtítulos desde un agente"],
-      "hechos": ["Compatible con Claude Code, Codex y OpenCode.", "Comparte el núcleo de selección con la app de escritorio.", "Se puede ejecutar varias veces: no sustituye un subtítulo por otro peor."]
-    },
     "recomendador-series": {
       "resumen": "Recomienda series y películas según el tiempo disponible, la energía y las plataformas contratadas.",
       "tareas": ["Elegir una serie o una película"],

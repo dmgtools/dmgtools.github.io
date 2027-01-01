@@ -66,9 +66,6 @@ h1{font-size:clamp(17px,1.6vw,21px);font-weight:650;line-height:1.3}
 .luna{position:absolute;right:6em;top:2.6em;width:4.4em;height:4.4em;border-radius:50%;background:#ffe9b0}
 .monte{position:absolute;inset:auto 0 0;height:11em;background:#17123a;clip-path:polygon(0 60%,14% 22%,27% 55%,45% 4%,66% 52%,80% 26%,100% 62%,100% 100%,0 100%)}
 .tele p{position:absolute;inset:auto 1em 1.1em;color:#fff;font-size:1.5em;font-weight:700;line-height:1.25;text-align:center;text-shadow:0 0 .25em #000,0 .1em .15em #000}
-.carpeta{width:32em;padding:1.6em 1.8em;border-radius:1em;background:#fff;color:#22252b;box-shadow:0 1em 2em -.6em #1d114780;font-size:1.05em}
-.carpeta p{display:flex;justify-content:space-between;align-items:center;padding:.6em 0;border-top:.08em solid #ccc;font-weight:600}.carpeta .pedido{border:0;padding:0 0 .9em;font-weight:750;font-size:1.12em}
-.carpeta b{padding:.2em .8em;border-radius:9em;font-size:.95em}.carpeta .no{background:#e4e4ea;color:#4d4f59}.carpeta .si{background:#c9f0d8;color:#0a4a2b}
 .carteles{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:.7em;width:40em;height:27em}
 .carteles i{border-radius:.35em;background:#8d7fc0}.carteles i:nth-child(3n){background:#b7698a}.carteles i:nth-child(4n+1){background:#5c86b8}.carteles i:nth-child(5n+2){background:#c49a55}
 .carteles p{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:400 4.6em var(--frase);text-shadow:0 .05em .3em #000}

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
+import { acciones } from '../comun/html.mjs';
 
 // Se prueba sobre probador/, que tiene todos los diseños y, en activa/, la web tal como se publica
 const DISENOS = { carro: '/1/', frase: '/2/', calle: '/3/', manual: '/4/', catalogo: '/5/', indice: '/6/', laminas: '/7/', laboratorio: '/8/', publicada: '/activa/' };
@@ -110,7 +111,7 @@ test('frase: el botón de sorpresa cambia la frase y la lista lleva a cada proye
 test('calle: buscar baja la persiana de las que no lo tienen', async ({ page }) => {
   await page.goto(DISENOS.calle);
   await page.locator('#buscar').fill('subtítulos');
-  await expect(page.locator('.tienda:not(.cerrada)')).toHaveCount(2);
+  await expect(page.locator('.tienda:not(.cerrada)')).toHaveCount(1);
   await page.locator('#buscar').fill('lavadora');
   await expect(page.locator('.tienda:not(.cerrada)')).toHaveCount(0);
   await expect(page.locator('#cuantos')).toHaveText('Eso aún no se arregla por aquí.');
@@ -155,7 +156,7 @@ test('manual: los filtros se suman y el teclado cambia de ficha', async ({ page 
   // Un enlace a un programa que el filtro esconde quita el filtro
   await page.locator('tbody a').last().click();
   await expect(page.locator('.ficha:visible')).toHaveId('recomendador-series');
-  await expect(page.locator('.indice li:visible')).toHaveCount(6);
+  await expect(page.locator('.indice li:visible')).toHaveCount(5);
 });
 
 test('manual: todas las fichas son accesibles y las piezas del robot llevan a ellas', async ({ page }) => {
@@ -168,6 +169,20 @@ test('manual: todas las fichas son accesibles y las piezas del robot llevan a el
   }
   await page.getByRole('button', { name: 'Montar el robot' }).click();
   await expect(page.getByRole('button', { name: 'Desmontar el robot' })).toBeVisible();
+});
+
+// ----- La orden de instalación de una ficha. Ningún proyecto la usa ahora: se añade una inventada a la página
+test('el botón de copiar copia la orden de instalación', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const orden = 'instalar "mi-app" --global';
+  await page.route(`**${DISENOS.catalogo}`, async (ruta) => {
+    const respuesta = await ruta.fetch();
+    await ruta.fulfill({ response: respuesta, body: (await respuesta.text()).replace('</main>', `${acciones({ instalar: orden, descargas: [] })}</main>`) });
+  });
+  await page.goto(DISENOS.catalogo);
+  await page.getByRole('button', { name: 'Copiar' }).click();
+  await expect(page.getByRole('button', { name: 'Copiado' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(orden);
 });
 
 // ----- Los diseños de estudio: 5 a 8
@@ -237,7 +252,6 @@ for (const diseno of DE_ESTUDIO) {
     const subtitulos = await ir('bajar-subtitulos-esp-app');
     await subtitulos.getByRole('button', { name: 'Latino' }).click();
     await expect(subtitulos.locator('.sub')).toContainText('celular');
-    await expect((await ir('bajar-subtitulos-esp')).getByRole('button', { name: 'Copiar' })).toBeVisible();
     const cartelera = await ir('recomendador-series');
     await cartelera.getByRole('button', { name: 'Serie' }).click();
     await expect(cartelera.locator('.posteres')).toContainText('Dark');
@@ -259,7 +273,7 @@ test('indice: se abre uno cada vez, todos a la vez y desde la tabla', async ({ p
   await expect(page.locator('.indice details[open]')).toHaveCount(1);
   await expect(page.locator('#recomendador-series summary')).toBeInViewport();
   await page.getByRole('button', { name: 'Abrir todos' }).click();
-  await expect(page.locator('.indice details[open]')).toHaveCount(6);
+  await expect(page.locator('.indice details[open]')).toHaveCount(5);
   await page.getByRole('button', { name: 'Cerrar todos' }).click();
   await page.locator('tbody a').nth(2).click();
   await expect(page.locator('.indice details[open]')).toHaveCount(1);
@@ -332,7 +346,7 @@ for (const [diseno, ruta] of Object.entries(DISENOS))
     const page = await contexto.newPage();
     await page.goto(`http://127.0.0.1:4180${ruta}`);
     const titulos = page.locator('article [id^="t-"]');
-    await expect(titulos).toHaveCount(6);
+    await expect(titulos).toHaveCount(5);
     for (const t of await titulos.all()) await expect(t).toBeVisible();
     await contexto.close();
   });

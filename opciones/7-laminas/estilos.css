@@ -9,8 +9,13 @@
 }
 .barra{padding:0 var(--lado);background:var(--fondo)}
 .marca{font-stretch:108%;font-weight:650}
-.tablero{--foco:#fff;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(max(210px,calc((100svh - var(--alto))/2)),auto);color:#fff}
-.tablero a{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(16px,2vw,32px) 0 0 clamp(16px,2.2vw,36px);background:var(--tono);overflow:hidden;text-decoration:none}
+.tablero{--foco:#fff;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(max(210px,calc((100svh - var(--alto))/2)),auto);color:#fff}
+/* De tres en tres. Las que sobran al final se reparten la última fila, para no dejar un hueco */
+.tablero a{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(16px,2vw,32px) 0 0 clamp(16px,2.2vw,36px);background:var(--tono);overflow:hidden;text-decoration:none}
+@media(min-width:701px){
+  .tablero a:nth-last-of-type(2):nth-of-type(3n+1),.tablero a:last-of-type:nth-of-type(3n+2){grid-column:span 3}
+  .tablero a:last-of-type:nth-of-type(3n+1){grid-column:span 6}
+}
 .tablero a>span:first-child{padding-right:16px}
 .tablero a:hover strong{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}
 .tablero a:focus-visible{outline-offset:-8px}
@@ -46,4 +51,4 @@ footer{padding:40px var(--lado) 48px;background:#23252e;color:#d6d9e2;--foco:#ff
   .banco{padding-inline:var(--lado)}
   .franja{gap:28px}.franja .hechos{padding-right:var(--lado)}.franja .obtener{padding-left:var(--lado)}
 }
-@media(max-width:700px){.tablero{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(calc((100svh - var(--alto))/3),auto)}.tablero a{padding:16px 0 0 16px}}
+@media(max-width:700px){.tablero{grid-auto-rows:minmax(calc((100svh - var(--alto))/3),auto)}.tablero a{grid-column:span 3;padding:16px 0 0 16px}.tablero a:last-of-type:nth-of-type(odd){grid-column:span 6}}

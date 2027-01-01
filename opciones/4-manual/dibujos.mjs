@@ -31,11 +31,6 @@ const PASOS = {
     ['Se descartan los latinos y los de otro episodio.', `${[14, 50, 86].map((y, i) => `<rect class="f" x="32" y="${y}" width="118" height="26"/><path d="M42 ${y + 13}h${[70, 92, 60][i]}"/>${i === 1 ? `<path class="t" d="M164 ${y + 13}l9 9l17-20"/>` : `<path d="M166 ${y + 3}l20 20M186 ${y + 3}l-20 20"/>`}`).join('')}`],
     ['El subtítulo queda junto al vídeo, con su mismo nombre.', `<rect class="f" x="24" y="24" width="78" height="56"/><path class="a" d="M54 38l22 14l-22 14z"/>${hoja(128, 16, 56, 72)}${renglones(137, 44, 38, 3)}<text x="63" y="110" text-anchor="middle">serie.mkv</text><text x="156" y="110" text-anchor="middle">serie.srt</text>`],
   ],
-  'bajar-subtitulos-esp': [
-    ['Instala la skill con la orden de abajo.', `${pantalla(28, 20, 164, 90, '<path d="M28 40h164"/><path class="t" d="M42 56l11 9l-11 9M62 76h22"/><path d="M96 66h70"/>')}`],
-    ['Pídele los subtítulos a tu agente.', `<path class="f" d="M24 18h124v44h-96l-16 16v-16h-12z"/><path d="M38 34h92M38 47h60"/><rect class="f" x="132" y="76" width="60" height="42" rx="10"/><circle class="a" cx="150" cy="96" r="6"/><circle class="a" cx="174" cy="96" r="6"/><path d="M152 76v-8h20v8"/>`],
-    ['Repítelo cuando añadas vídeos a la carpeta.', `<path class="f" d="M34 34h44l10 12h82v62h-136z"/><path class="a" d="M88 62l26 15l-26 15z"/><path class="t" d="M182 44a34 34 0 0 1 6 54m0-16v16h-16"/>`],
-  ],
   'recomendador-series': [
     ['Indica cuánto tiempo y cuánta energía tienes.', `<circle class="f" cx="68" cy="64" r="42"/><path class="t" d="M68 38v26l18 12"/><path d="M130 44h66M130 86h66"/><circle class="a" cx="158" cy="44" r="10"/><circle class="a" cx="182" cy="86" r="10"/>`],
     ['Recibe una lista ordenada.', `${[[24, 34, 1], [84, 14, 0], [144, 40, 2]].map(([x, y, n]) => `<rect class="${n ? 'f' : 'a'}" x="${x}" y="${y}" width="52" height="${112 - y}"/><circle class="f" cx="${x + 26}" cy="${y + 28}" r="12"/>`).join('')}`],
@@ -54,7 +49,6 @@ const FRENTES = {
   'pdf-epub': '<path d="M18 8q30-6 46 2q16-8 46-2v20q-30-6-46 2q-16-8-46-2zM64 10v20"/>',
   'zarzaparrilla-ocr': '<path d="M14 6h40v24h-40zM14 26l14-11l10 8l6-5l10 8M72 10h50M72 19h50M72 28h30"/>',
   'bajar-subtitulos-esp-app': '<path d="M14 5h60v26h-60z"/><path class="a" d="M38 11l12 7l-12 7z"/><path d="M90 13h34M90 24h22"/>',
-  'bajar-subtitulos-esp': '<path class="t" d="M16 9l12 9l-12 9"/><path d="M38 28h26M78 12h46M78 22h30"/>',
   'recomendador-series': '<path d="M14 5h22v26h-22zM74 5h22v26h-22z"/><path class="a" d="M44 5h22v26h-22z"/><path d="M106 18h18"/>',
 };
 const [X, W, F, ALTO, HUECO] = [290, 250, 44, 40, 26];

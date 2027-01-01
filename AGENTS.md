@@ -52,7 +52,8 @@ en `README.md`.
   el índice de proyectos, sin buscador, titular ni lema; el robot, solo en la barra; y las demostraciones, sin nada torcido.
   - **5. El catálogo:** verde pino y ámbar; [Instrument Sans](https://github.com/Instrument/instrument-sans).
   - **6. El índice:** una sola tinta, granate; [Literata](https://github.com/googlefonts/literata).
-  - **7. Las láminas:** ocho tonos hondos de la misma luz, por orden y no por proyecto; [Mona Sans](https://github.com/github/mona-sans).
+  - **7. Las láminas:** ocho tonos hondos de la misma luz, por orden y no por proyecto, y un tablero sin huecos en la
+    última fila; [Mona Sans](https://github.com/github/mona-sans).
   - **8. El laboratorio:** gris de aparato, pantalla de grafito y piloto ámbar; [Barlow](https://github.com/jpt/barlow).
 
 En el carro, el enlace de cada cajón no se mueve; se mueve `.movil`, su interior. Si no, un cajón abierto tapa a sus vecinos.
@@ -76,5 +77,5 @@ En el carro, el enlace de cada cajón no se mueve; se mueve `.movil`, su interio
    demostración, mira todas las que lo usan.
 4. Si cambia la portada de una opción, rehaz su `portada.png` (1280 × 640).
 
-`pruebas/web.spec.mjs` cuenta con los seis proyectos de `datos/`: si cambian al ejecutar `npm run actualizar`, ajústalo.
+`pruebas/web.spec.mjs` cuenta con los cinco proyectos de `datos/`: si cambian al ejecutar `npm run actualizar`, ajústalo.
 Una opción nueva se añade a su lista `DISENOS`.

@@ -42,11 +42,6 @@
       "tareas": ["Ver una película con subtítulos en castellano", "Traducir unos subtítulos del inglés"],
       "hechos": ["A veces el vídeo ya los trae dentro: es lo primero que mira.", "No se fía de la etiqueta. Lee el texto para saber si es castellano o latino.", "Si son de otro episodio o no cuadra la duración, los descarta.", "Les pone el nombre del vídeo para que el reproductor los encuentre."]
     },
-    "bajar-subtitulos-esp": {
-      "resumen": "Si ya usas un agente de programación, pídeselo a él: con esta skill sabe buscar los subtítulos.",
-      "tareas": ["Pedirle los subtítulos a mi agente de IA"],
-      "hechos": ["Funciona con Claude Code, Codex y OpenCode.", "Elige los subtítulos igual que la app.", "Puedes repetirlo cuando quieras: nunca cambia un subtítulo por otro peor."]
-    },
     "recomendador-series": {
       "resumen": "Le dices cuánto rato tienes y cómo vas de fuerzas, y te dice qué ver esta noche.",
       "tareas": ["Que alguien elija la película por mí"],

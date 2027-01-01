@@ -18,9 +18,6 @@ const DIBUJOS = {
   // Una pantalla con la palabra que delata de dónde es el subtítulo
   'bajar-subtitulos-esp-app': `<rect class="v" x="60" y="34" width="340" height="230"/><circle class="b" cx="318" cy="92" r="28"/><path class="b" d="M60 190L132 112L188 164L254 96L400 214V264H60Z"/>
     <rect class="t" x="92" y="192" width="276" height="44"/>${linea(110, 210, 56, 'a', 10)}<rect class="a" x="178" y="200" width="92" height="28"/>${linea(190, 210, 68, 't', 9)}${linea(282, 210, 68, 'a', 10)}`,
-  // La orden que se le da al agente y su respuesta
-  'bajar-subtitulos-esp': `<rect class="v" x="60" y="34" width="340" height="230"/><path class="trazo gordo" d="M88 66L108 84L88 102"/>${linea(126, 79, 190, 'a', 11)}<rect class="b" x="326" y="70" width="14" height="28"/>
-    ${[0, 1, 2, 3].map((i) => `<path class="trazo" d="M90 ${146 + i * 28}l6 6 11 -13"/>${linea(126, 143 + i * 28, [150, 196, 172, 188][i], 'b', 9)}`).join('')}`,
   // Tres carteles, y el del centro elegido
   'recomendador-series': `<rect class="v" x="82" y="84" width="104" height="180"/><rect class="b" x="296" y="84" width="104" height="180"/><path class="b" d="M82 200L118 150L146 186L186 130V264H82Z"/><circle class="v" cx="348" cy="142" r="26"/>
     <rect class="a" x="176" y="34" width="130" height="230"/><path class="t" d="M222 100L268 130L222 160Z"/>${lineas(196, 200, [90, 62], 22)}`,

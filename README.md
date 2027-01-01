@@ -14,7 +14,7 @@ La web de [dmgtools](https://github.com/dmgtools) presenta sus programas: qué h
 funciona, sus descargas y un enlace a su código. Tiene **ocho diseños** ya hechos y se publica uno: ahora, **7. Las láminas**, con los
 textos 4 y en modo oscuro.
 
-[![La web de dmgtools: un tablero oscuro con seis recuadros de color, uno por proyecto](opciones/7-laminas/portada.png)](https://dmgtools.github.io)
+[![La web de dmgtools: un tablero oscuro con cinco recuadros de color, uno por proyecto](opciones/7-laminas/portada.png)](https://dmgtools.github.io)
 
 **👉 Visítala en [dmgtools.github.io](https://dmgtools.github.io)**
 
@@ -32,8 +32,8 @@ La cabeza del robot va en la barra de arriba, sigue el puntero y abre la boca al
 
 | | |
 |---|---|
-| [![Un índice de proyectos sobre verde pino y, al lado, el recibo editable de PDF Editable](opciones/5-catalogo/portada.png)](opciones/5-catalogo)<br>**5. El catálogo.** El índice se queda fijo a la izquierda y señala el proyecto que se está viendo. | [![Los nombres de los seis proyectos en letra muy grande sobre granate](opciones/6-indice/portada.png)](opciones/6-indice)<br>**6. El índice.** Los nombres llenan la pantalla y cada uno se despliega en su sitio. |
-| [![Seis recuadros de color, cada uno con el dibujo de lo que hace un proyecto](opciones/7-laminas/portada.png)](opciones/7-laminas)<br>**7. Las láminas.** Un tablero de dibujos y, debajo, una lámina a todo el ancho por proyecto, del mismo tono. | [![Un panel gris con un selector de seis proyectos y una pantalla en el centro](opciones/8-laboratorio/portada.png)](opciones/8-laboratorio)<br>**8. El laboratorio.** Un selector cambia el proyecto del banco de pruebas: descripción, demostración y descargas a la vez. |
+| [![Un índice de proyectos sobre verde pino y, al lado, el recibo editable de PDF Editable](opciones/5-catalogo/portada.png)](opciones/5-catalogo)<br>**5. El catálogo.** El índice se queda fijo a la izquierda y señala el proyecto que se está viendo. | [![Los nombres de los cinco proyectos en letra muy grande sobre granate](opciones/6-indice/portada.png)](opciones/6-indice)<br>**6. El índice.** Los nombres llenan la pantalla y cada uno se despliega en su sitio. |
+| [![Cinco recuadros de color, cada uno con el dibujo de lo que hace un proyecto](opciones/7-laminas/portada.png)](opciones/7-laminas)<br>**7. Las láminas.** Un tablero de dibujos y, debajo, una lámina a todo el ancho por proyecto, del mismo tono. | [![Un panel gris con un selector de cinco proyectos y una pantalla en el centro](opciones/8-laboratorio/portada.png)](opciones/8-laboratorio)<br>**8. El laboratorio.** Un selector cambia el proyecto del banco de pruebas: descripción, demostración y descargas a la vez. |
 
 ### Textos
 

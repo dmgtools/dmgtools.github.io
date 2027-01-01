@@ -42,11 +42,6 @@
       "tareas": ["Ver una serie en versión original", "Poner en castellano unos subtítulos en inglés"],
       "hechos": ["Primero mira si el vídeo ya los traía. Si no, sale a buscarlos.", "Distingue el castellano del latino leyendo el texto, no la etiqueta.", "No te da los de otro episodio ni los que no cuadran en duración.", "Los deja con el nombre del vídeo, y el reproductor los pone solo."]
     },
-    "bajar-subtitulos-esp": {
-      "resumen": "Para quien ya tiene un agente que le hace recados en el ordenador. Le enseña a buscar subtítulos en castellano.",
-      "tareas": ["Mandar a mi agente a por subtítulos"],
-      "hechos": ["Se entiende con Claude Code, Codex y OpenCode.", "Escoge igual de bien que la app: trabajan con lo mismo.", "Puedes mandarlo las veces que quieras. Nunca cambia un subtítulo por otro peor."]
-    },
     "recomendador-series": {
       "resumen": "Para esas noches de media hora pasando carteles. Dices cómo vienes y te recomienda qué poner.",
       "tareas": ["Saber qué poner esta noche"],

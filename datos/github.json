@@ -1,32 +1,5 @@
 [
   {
-    "nombre": "bajar-subtitulos-esp",
-    "descripcion": "Skill para Claude Code, Codex y OpenCode que descarga subtítulos en castellano (España) para películas y series, leyendo también las pistas incrustadas en MKV/MP4. También solo inglés, o traducido al castellano sin conexión",
-    "web": null,
-    "temas": [
-      "agent-skill",
-      "agent-skills",
-      "castellano",
-      "claude-code",
-      "claude-skills",
-      "codex",
-      "opencode",
-      "skills",
-      "spanish",
-      "subtitles",
-      "subtitulos"
-    ],
-    "lenguaje": "Python",
-    "licencia": "MIT",
-    "creado": "2026-11-14T13:04:13Z",
-    "icono": true,
-    "version": {
-      "etiqueta": "v1.5.2",
-      "fecha": "2026-12-22T16:23:06Z",
-      "archivos": []
-    }
-  },
-  {
     "nombre": "bajar-subtitulos-esp-app",
     "descripcion": "Bajar Subtítulos ESP: app de Windows / Linux para descargar subtítulos en castellano (basada en la skill bajar-subtitulos-esp)",
     "web": null,

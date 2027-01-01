@@ -66,8 +66,6 @@ h2:focus{outline:none}
 .banco .demo-zarzaparrilla-ocr .mosaico i{background:color-mix(in srgb,var(--sobre) 25%,transparent)}.banco .demo-zarzaparrilla-ocr .mosaico i.ya{background:var(--sobre)}
 .banco .demo-zarzaparrilla-ocr .resultado[data-f=docx] strong{color:inherit}
 .banco .demo-bajar-subtitulos-esp-app .tele{max-width:560px;border-width:8px;border-radius:8px;box-shadow:var(--sombra)}
-.banco .demo-bajar-subtitulos-esp .charla{max-width:540px}.banco .demo-bajar-subtitulos-esp .charla>*{border-radius:8px;box-shadow:var(--sombra)}
-.banco .demo-bajar-subtitulos-esp .tu{font-weight:500;font-size:17px}
 .banco .demo-recomendador-series .posteres{gap:16px;align-items:flex-start}
 .banco .demo-recomendador-series li:nth-child(n){flex:1;width:auto;max-width:176px;margin:0;transform:none;order:0}
 .banco .demo-recomendador-series .poster{border-radius:4px;box-shadow:var(--sombra)}
