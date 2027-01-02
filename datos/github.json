@@ -155,38 +155,38 @@
     "creado": "2026-12-13T10:03:17Z",
     "icono": true,
     "version": {
-      "etiqueta": "v2.1.0",
-      "fecha": "2026-12-24T14:43:02Z",
+      "etiqueta": "v2.1.1",
+      "fecha": "2027-01-02T14:25:46Z",
       "archivos": [
         {
-          "nombre": "pdf-editable-2.1.0-windows-x64-instalador.exe",
-          "bytes": 32249377,
-          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.0/pdf-editable-2.1.0-windows-x64-instalador.exe"
+          "nombre": "pdf-editable-2.1.1-windows-x64-instalador.exe",
+          "bytes": 32242931,
+          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.1/pdf-editable-2.1.1-windows-x64-instalador.exe"
         },
         {
-          "nombre": "pdf-editable-2.1.0-windows-x64-instalador.exe.minisig",
+          "nombre": "pdf-editable-2.1.1-windows-x64-instalador.exe.minisig",
           "bytes": 340,
-          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.0/pdf-editable-2.1.0-windows-x64-instalador.exe.minisig"
+          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.1/pdf-editable-2.1.1-windows-x64-instalador.exe.minisig"
         },
         {
-          "nombre": "pdf-editable-2.1.0-windows-x64-portable.zip",
-          "bytes": 39667985,
-          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.0/pdf-editable-2.1.0-windows-x64-portable.zip"
+          "nombre": "pdf-editable-2.1.1-windows-x64-portable.zip",
+          "bytes": 39657404,
+          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.1/pdf-editable-2.1.1-windows-x64-portable.zip"
         },
         {
-          "nombre": "pdf-editable-2.1.0-windows-x64-portable.zip.minisig",
+          "nombre": "pdf-editable-2.1.1-windows-x64-portable.zip.minisig",
           "bytes": 338,
-          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.0/pdf-editable-2.1.0-windows-x64-portable.zip.minisig"
+          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.1/pdf-editable-2.1.1-windows-x64-portable.zip.minisig"
         },
         {
           "nombre": "SHA256SUMS.txt",
           "bytes": 222,
-          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.0/SHA256SUMS.txt"
+          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.1/SHA256SUMS.txt"
         },
         {
           "nombre": "SHA256SUMS.txt.minisig",
           "bytes": 309,
-          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.0/SHA256SUMS.txt.minisig"
+          "enlace": "https://github.com/dmgtools/pdf-editable/releases/download/v2.1.1/SHA256SUMS.txt.minisig"
         }
       ]
     }
